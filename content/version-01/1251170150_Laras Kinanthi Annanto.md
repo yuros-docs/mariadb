@@ -18,6 +18,7 @@ Why Choose Connector/C++?
 | Berorientasi Objek | Ya | Tidak |
 | Pointer Pintar | Ya | Tidak |
 | Mengimplementasikan API JDBC | Ya | Tidak |
+
 Jadi, kita bisa menggunakan MariaDB Connector/C untuk aplikasi c++ dan menawarkan keunggulan untuk pengembangan C++.
 
 Langkah Selanjutnya 
@@ -26,14 +27,20 @@ Langkah Selanjutnya
 3. Tulis code C++ untuk membangun koneksi, menjalankan query SQL, dan proses hasilnya.
 
 ## Attribute
-| Bagian kode | Kegunaan |
-| --- | --- |
-| 
+`mariadb/conncpp.hpp` 
+`get_driver_instance()` 
+`connect()`
+`prepareStatement` 
+`executeQuery()` 
+`close()`
+
 ## Example
 
-Conain of example of code
-
 ###  code snipet 1
+```cpp
+#include <iostream>
+#include <memory>
+#include <mariadb/concpp.hpp>
 
 ###  code snipet 2
 
