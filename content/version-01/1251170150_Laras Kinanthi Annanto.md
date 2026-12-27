@@ -4,7 +4,7 @@ title: "Koneksi MariaDB dengan C++"
 group: ""
 sorts: 1
 terms: "programming"
-owner: Laras Kinantho Annanto
+owner: Laras Kinanthi Annanto
 description: "Menghubungkan aplikasi C++ ke basis data MariaDB"
 ---
 
@@ -42,33 +42,59 @@ Langkah Selanjutnya
 #include <memory>
 #include <mariadb/concpp.hpp>
 
+sql::Driver* driver = sql::mariadb::get_driver_instance();
+sql::SQLString url("jdbc:mariadb://localhost:3306/perpus");
+sql::Properties props({{"user", "root"}, {"password", "isi_paddword"}});
+std::unique_ptr<sql::Connection> conn(driver->connect(url, props));
+```
 ###  code snipet 2
-
+```cpp
+std::unique_ptr<sql::PreparedStatement> add (
+  conn->prepareStatement("INSERT INTO buku (judul) VALUES (?)"));
+add->setString(1, "Atlas");
+add->executeQuery()
+```
 ###  code snipet 3
-
+```cpp
+std::unique_ptr<sql::Statement> stmt(conn->createStatement());
+std::unique_ptr<sql::ResultsSet> res(stmt->executeQuery("SELECT * FROM buku"));
+while (res->next()) {
+  std::cout << res->getInt(1) << " " << res->getString(2) << std::endl;
+}
+```
 ###  code snipet 4
-
+```cpp
+std::unique_ptr<sql::PreparedStatement> edit(
+  conn->prepareStatement("UPDATE buku SET judul = ? WHERE id = ?"));
+edit->setString(1, "Kamus");
+edit->setInt(2, 1);
+edit->executeQuery();
+```
 ###  code snipet 5
-
+```cpp
+std::unique_ptr<sql::PreparedStatement> del(
+  conn->prepareStatement("DELETE FROM buku WHERE id = ?"));
+del->setInt(1, 1);
+del->executeQuery();
+conn->close();
+```
 ## Security and Privacy
 
-Contain of information about security and privacy
+Aplikasi nyatanya, sebaiknya menggunakan akun khusus, bukan `root`. Dan penggunaan *prepared statement* membantu cegah *SQL injection*.
 
 ## Technical Summary
-Contain of information about tecnical things
-
+Aplikasi c++ terhubung ke MariaDB lewat connector/c++, kemudian menjalankan perintah SQL. Kompilasi linux dilakukan dengan perintah `g++ -o main main.cpp -std=c++11 -1mariadbcpp`
 
 ## Spesifications
-
-Contain of information about technology spesification
+C++11, MariaDB Connector/C++ 1.1.6
 
 ## Compability
-
-Contain of compability of subject to another technology, using table for this kind of informtion.
+- Server MariaDB lokal
+- MariaDB Cloud
+- Enkripsi TLs
 
 ## Reference
-
-list of reference for documentation compilation, Use APA Style of citation
-- ref 1 https://mariadb.com/docs/connectors/connectors-quickstart-guides/mariadb-connector-c++-guide
-- ref 2 https://mariadb.com/resources/blog/how-to-connect-c-programs-to-mariadb
+- ref 1 : MariaDB. (2026). *MariaDB Connector/C++ quickstart guide*. MariaDB. https://mariadb.com/docs/connectors/connectors-quickstart-guides/mariadb-connector-c++-guide
+  
+- ref 2 : Hedgpeth, R. (2021, March 18). *How to connect C++ programs to MariaDB. https://mariadb.com/resources/blog/how-to-connect-c-programs-to-mariadb
 
