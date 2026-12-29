@@ -119,12 +119,10 @@ ALTER TABLE siswa ADD PRIMARY KEY (id);
 ```
 
 ## Security and Privacy
-
-Menjalankan `ALTER TABLE` umumnya memerlukan setidaknya hak akses `ALTER` untuk tabel atau database. Jika sekaligus mengganti nama tabel, diperlukan juga hak akses `DROP`, `CREATE`, dan `INSERT`.
+---
 
 ## Technical Summary
-
-`ALTER TABLE` mengubah struktur tabel dengan dukungan online DDL (`ALGORITHM` dan `LOCK`). Kecepatan pembuatan indeks dapat ditingkatkan dengan memperbesar buffer: `aria_sort_buffer_size`, `myisam_sort_buffer_size`, atau `innodb_sort_buffer_size`.
+---
 
 ## Spesifications
 
