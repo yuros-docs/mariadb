@@ -5,7 +5,7 @@ group: 3C
 sorts: 1
 terms: "programing"
 owner: ALIFIA BUNGA HUMAIRA
-description: "content description"
+description: "Menyimpan data fleksibel dengan JSON dan fitur NoSQL di MariaDB"
 ---
 
 ## General
@@ -84,14 +84,14 @@ Path JSON diawali `$`. Fitur yang tersedia bergantung pada versi MariaDB Server.
 
 ## Compability
 
-- MySQL memiliki tipe JSON biner, sedangkan MariaDB menyimpannya sebagai teks.
-- `CONNECT` Bisa membaca file JSON, XML, dan INI
-- HandlerSocket Memberi akses langsung ke tabel InnoDB
+| Teknologi | Keterangan |
+|-----------|------------|
+| MySQL | memiliki tipe JSON biner sedangkan MariaDB menyimpannya sebagai teks |
+| `CONNECT` | Bisa membaca file JSON, XML, dan INI |
+| HandlerSocket | Memberi akses langsung ke tabel InnoDB |
 
 ## Reference
 
 list of reference for documentation compilation, Use APA Style of citation
 - ref 1: MariaDB. (n.d.-b). NoSQL. MariaDB Documentation. https://mariadb.com/docs/server/reference/sql-structure/nosql
 - ref 2: MariaDB. (n.d.-c). SQL structure. MariaDB Documentation. https://mariadb.com/docs/server/reference/sql-structure
-
-
