@@ -1,8 +1,8 @@
 ---
-date: 2026-12-24 09:00:00 +0700
+date: 2026-12-28T09:00:00 +0700
 title: MariaDB Vectors
 group: MariaDB
-sort: 1
+sorts: 9
 terms: Programming
 owner: Arleska Nur Aprily
 description: Pengertian vector di MariaDB, cara menyimpan dan mencarinya, serta contohnya.
@@ -30,7 +30,7 @@ Fitur ini diperkenalkan pada MariaDB Community Server 11.7 dan tersedia pada ver
 Indeks vector memakai algoritma HNSW yang dimodifikasi, yaitu pencarian tetangga terdekat secara perkiraan.
 
 **Membuat Tabel**
-```MariaDB
+```sql
 CREATE TABLE embeddings (
   doc_id BIGINT UNSIGNED PRIMARY KEY,
   embedding VECTOR(1536) NOT NULL,
@@ -44,7 +44,7 @@ Gunakan `ORDER BY VEC_DISTANCE...(kolom, vector)` secara menaik bersama `LIMIT`.
 ## Example
 
 **Persiapan**
-```MariaDB
+```sql
 CREATE TABLE buah (
   id INT PRIMARY KEY,
   nama VARCHAR(20),
@@ -54,12 +54,12 @@ CREATE TABLE buah (
 ```
 
 ### Code Snippet 1: Menambah satu data
-```MariaDB
+```sql
 INSERT INTO buah VALUES (1, 'Apel', VEC_FromText('[1,2,3]'));
 ```
 
 ### Code Snippet 2: Menambah beberapa data
-```MariaDB
+```sql
 INSERT INTO buah VALUES
   (2, 'Jeruk', VEC_FromText('[2,3,4]')),
   (3, 'Pisang', VEC_FromText('[8,8,8]'));
@@ -71,14 +71,14 @@ SELECT nama, VEC_ToText(v) FROM buah;
 ```
 
 ### Code Snippet 4: Mencari yang paling mirip
-```MariaDB
+```sql
 SELECT nama FROM buah
 ORDER BY VEC_DISTANCE_EUCLIDEAN(v, VEC_FromText('[1,2,3]'))
 LIMIT 2;
 ```
 
 ### Code Snippet 5: Menghitung jarak consine
-```MariaDB
+```sql
 SELECT VEC_DISTANCE_COSINE(
   VEC_FromText('[1,2,3]'),
   VEC_FromText('[3,5,7]')
@@ -93,21 +93,19 @@ SELECT VEC_DISTANCE_COSINE(
 ## Technical Summary
 Vector disimpan sebagai bilangan pecahan 32-bit, sedangkan indeksnya memakai `int16`. Jarak yang lebih kecil berarti data lebih mirip. MariaDB tidak menyediakan fungsi dot product.
 
-## Specifications
+## Spesifications
 | Aspek | Keterangan |
 |---|---|
 | Tipe data | `VECTOR(n) |
 | Algoritma indeks | HNSW yang dimodifikasi |
 | Jarak | Euclidean dan cosine |
 
-## Compatibility 
+## Compability 
 | Teknologi | Dukungan 
 |---|---|
 | MariaDB Community Server | 11.7 ke atas (LTS mulai 11.8) |
 | MariaDB Enterprise Server | 11.4.5-3 ke atas |
 | Framework AI | Terintegrasi beberapa framework |
 
-## Referance
-MariaDB. (n.d.-a). Vector overview. MariaDB Documentation. Retrieved December 28, 2026, from https://mariadb.com/docs/server/reference/sql-structure/vectors/vector-overview
-
+## Reference
 MariaDB. (n.d.-b). Vectors. MariaDB Documentation. Retrieved December 28, 2026, from https://mariadb.com/docs/server/reference/sql-structure/vectors
