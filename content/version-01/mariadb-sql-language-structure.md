@@ -3,7 +3,7 @@ date: 2026-12-27T09:00:00+07:00
 title: "Struktur Bahasa SQL di MariaDB"
 group: "MariaDB"
 sorts: 1
-terms: "programing"
+terms: "programming"
 owner: Wafa Azizah
 description: "Aturan dasar penulisan SQL di MariaDB"
 ---
