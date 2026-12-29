@@ -56,16 +56,16 @@ ON Customers.CustomerID=Orders.CustomerID
 ORDER BY Customers.CustomerName;
 ```
 ## Security and Privacy 
-
+Kebocoran Privasi via SELECT pada Joins: Melakukan JOIN antar-tabel dengan wildcard sering kali secara tidak sengaja mengekspos kolom sensitif (misalnya token sesi, alamat, atau metadata internal) ke API atau log aplikasi.
 ## Technical Summary
-
+-
 ## Spesifications
-
+-
 ## Compability
 | Teknologi lain | Dukungan | Keterangan|
 | -----------|-----------|-----------|
 | MySQL| Didukung  | Inner Join,Left Join,Right Join sangat didukung oleh SQL|
 
 ## Reference
-- MariaDB. (n.d.). Joins,Subqueries, and Set Operations. Retrieved December 29,2026, from https://mariadb.com/docs/server/reference/sql-structure/joins-subqueries-set
+- MariaDB. (2026). Joins,Subqueries, and Set Operations. https://mariadb.com/docs/server/reference/sql-structure/joins-subqueries-set
 
