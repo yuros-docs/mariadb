@@ -67,6 +67,5 @@ ORDER BY Customers.CustomerName;
 | MySQL| Didukung  | Inner Join,Left Join,Right Join sangat didukung oleh SQL|
 
 ## Reference
-list of reference for documentation compilation, Use APA Style of citation
 - MariaDB. (n.d.). Joins,Subqueries, and Set Operations. Retrieved December 29,2026, from https://mariadb.com/docs/server/reference/sql-structure/joins-subqueries-set
 
