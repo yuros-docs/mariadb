@@ -1,9 +1,9 @@
 ---
-date: 2026-12-29
+date: 2026-12-28T12:00:00+07:00
 title: "MariaDB Connecting Node.js"
-group: "Mariadb"
-sorts: 1
-terms: "programing"
+group: "MariaDB"
+sorts: 3
+terms: "programming"
 owner: Shalwa Hilma
 description: "Penggunaan MariaDB Connector/Node.js untuk menghubungkan aplikasi Node.js dengan database MariaDB dan MySQL."
 ---
