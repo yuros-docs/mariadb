@@ -1,11 +1,11 @@
 ---
 date: 29-12-2026
-title: RENAME TABLE
-group: MariaDB
+title: "RENAME TABLE"
+group: "MariaDB"
 sorts: 2
-terms: programing
+terms: "programing"
 owner: Alisa Andini Berliana Fitri
-description: Renaming one or more tables atomically with the RENAME TABLE statement in MariaDB
+description: "Renaming one or more tables atomically with the RENAME TABLE statement in MariaDB"
 ---
 
 ## General
