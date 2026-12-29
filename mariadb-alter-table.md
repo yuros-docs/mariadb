@@ -1,11 +1,11 @@
 ---
-date: 29-12-2026
-title: ALTER TABLE
-group: MariaDB
+date: 2026-12-28T20:38:00+07:00
+title: "ALTER TABLE"
+group: "MariaDB"
 sorts: 1
-terms: programing
+terms: "programing"
 owner: Alisa Andini Berliana Fitri
-description: Changing the structure of an existing table with the ALTER TABLE statement in MariaDB
+description: "Changing the structure of an existing table with the ALTER TABLE statement in MariaDB"
 ---
 
 ## General
