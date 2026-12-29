@@ -1,5 +1,5 @@
 ---
-date: 29-12-2026
+date: 2026-12-28T20:24:00+07:00
 title: "RENAME TABLE"
 group: "MariaDB"
 sorts: 2
