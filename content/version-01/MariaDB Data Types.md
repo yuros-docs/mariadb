@@ -1,5 +1,5 @@
 ---
-date: 2026-12-28 09:00:00 +0700
+date: 2026-12-28T09:00:00+0700
 title: MariaDB Data Types
 group: MariaDB
 sorts: 14 
