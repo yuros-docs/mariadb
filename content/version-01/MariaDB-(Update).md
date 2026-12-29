@@ -243,6 +243,8 @@ Hal yang perlu diperhatikan:
 - CTE dapat digunakan bersama `UPDATE` untuk menyediakan hasil sementara dari `SELECT`.
 - `RETURNING` dapat menampilkan hasil pembaruan; `OLD_VALUE()` dapat digunakan untuk melihat nilai sebelum perubahan pada versi yang mendukungnya.
 
+## Specification
+
 | Aspek | Keterangan |
 | --- | --- |
 | Teknologi | MariaDB |
@@ -266,6 +268,7 @@ Perintah `UPDATE` digunakan pada tabel database MariaDB. Dalam penerapannya, per
 | `JOIN` | Dapat digunakan pada perintah `SELECT` untuk menampilkan data dari tabel yang saling berhubungan; hubungan tabel juga menjadi dasar kondisi pada contoh multiple-table UPDATE. |
 | CTE (`WITH`) | Menyediakan hasil sementara dari `SELECT` untuk digunakan dalam perintah pembaruan. |
 | `RETURNING` | Menampilkan nilai hasil pembaruan pada versi MariaDB yang mendukungnya. |
+
 
 ## Reference
 
