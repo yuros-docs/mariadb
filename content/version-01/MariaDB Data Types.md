@@ -1,5 +1,5 @@
 ---
-date: 2026-12-28T09:00:00+0700
+date: 2026-12-24T09:00:00+07:00
 title: MariaDB Data Types
 group: MariaDB
 sorts: 14 
@@ -391,7 +391,10 @@ MariaDB memiliki berbagai tipe data yang digunakan untuk menyimpan informasi ses
 MariaDB menggunakan perintah SQL untuk mendeklarasikan tipe data dan mengisi data ke dalam tabel. Beberapa fitur khusus, seperti ROW TYPE OF dan TYPE OF, digunakan di dalam stored program, misalnya stored procedure.
 
 ## Compability
-Materi ini ditujukan untuk database MariaDB. Contoh XMLTYPE membutuhkan MariaDB versi 12.3 atau lebih baru.
+| Fitur | Versi MariaDB | Keterangan |
+|---|---|---|
+| Materi ini | MariaDB | Ditujukan untuk database MariaDB |
+| Contoh `XMLTYPE` | 12.3 atau lebih baru | Tidak dapat dijalankan di versi sebelumnya |
 
 ## Reference
 - MariaDB. (n.d.). *Data types*. MariaDB Documentation. https://mariadb.com/docs/server/reference/data-types
