@@ -1,13 +1,13 @@
 ---
-date: 2026-12-24 09:00:00+07:00
-title: "MariaDB Check Table-Checksum Table"
-group: "MariaDB"
+date: 2026-12-28T09:00:00+07:00
+title: "mariadb check table-checksum table"
+group: "mariadb"
 sorts: 26 
 terms: "programming"
 owner: Susilawati
 description: "Perintah CHECK TABLE untuk cek error tabel dan CHECKSUM TABLE untuk cek konsistensi isi tabel di MariaDB"
 ---
-# General
+## General
 Pemeriksaan integritas adalah proses memeriksa kondisi tabel database untuk mengetahui apakah terdapat kesalahan pada struktur atau data. Dalam dokumentasi **Table Statements** MariaDB, terdapat dua perintah yang berhubungan dengan pemeriksaan ini, yaitu `CHECK TABLE` dan `CHECKSUM TABLE`. Keduanya memiliki fungsi berbeda.
 ### 1.  CHECK TABLE
 `CHECK TABLE` digunakan untuk memeriksa satu atau beberapa tabel, termasuk *view*, untuk menemukan masalah. Perintah ini mendukung beberapa *storage engine*, seperti InnoDB, Aria, MyISAM, CSV, dan Archive. Dukungan untuk engine tertentu serta pilihan pemeriksaannya dapat bergantung pada versi MariaDB.
@@ -66,7 +66,7 @@ CHECKSUM TABLE Buku EXTENDED;
 | `CHECKSUM TABLE` | Menghitung nilai pembanding isi tabel. | Nilai checksum atau `NULL` pada kondisi tertentu. |
 **Hal yang perlu diperhatikan:** Dua tabel dengan checksum sama belum tentu pasti identik karena kemungkinan *collision* masih ada. Selain itu, nilai checksum dapat berubah jika format baris atau versi database berubah. Jadi, checksum bukan pengganti pemeriksaan isi data secara langsung maupun backup.
 
-# Attributes
+## Attributes
 | Perintah atau opsi | Fungsi |
 |---|---|
 | `CHECK TABLE` | Memeriksa kesalahan pada tabel atau view. |
@@ -109,23 +109,23 @@ CHECKSUM TABLE Peminjaman EXTENDED;
 ```
 **Penjelasan:** Menghitung checksum dengan membaca seluruh baris tabel `Peminjaman`.
 
-# Security and Privacy
+## Security and Privacy
 - `CHECKSUM TABLE` memerlukan hak akses `SELECT` pada tabel.
 - Nilai checksum bukan enkripsi dan tidak menggantikan perlindungan data anggota.
 - Hindari menjalankan pemeriksaan berat pada jam sibuk tanpa mempertimbangkan dampaknya pada kinerja server.
 - Jika ada indikasi kerusakan, siapkan cadangan data dan ikuti prosedur pemulihan sesuai *storage engine*. Jangan langsung menjalankan perbaikan tanpa memahami risikonya.
 
-# Technical Summary
+## Technical Summary
 `CHECK TABLE` membantu menemukan kesalahan struktur atau data pada tabel yang didukung. `CHECKSUM TABLE` membantu membandingkan isi tabel melalui nilai checksum. Keduanya digunakan untuk pemeriksaan, bukan sebagai pengganti backup, validasi aplikasi, atau sistem keamanan database.
 
-# Specifications
+## Spesifications
 - Sintaks `CHECK TABLE`: `CHECK TABLE tbl_name [, tbl_name] ... [option] ...`.
 - Pilihan `CHECK TABLE`: `FOR UPGRADE`, `QUICK`, `FAST`, `MEDIUM`, `EXTENDED`, `CHANGED`.
 - Sintaks `CHECKSUM TABLE`: `CHECKSUM TABLE tbl_name [, tbl_name] ... [QUICK | EXTENDED]`.
 - Checksum langsung (*live checksum*) untuk `QUICK` memerlukan dukungan engine dan opsi tabel `CHECKSUM=1`, yang didukung pada Aria dan MyISAM.
 - Hasil checksum dapat berubah karena format baris atau perbedaan versi, walaupun data terlihat sama.
 
-#  Compatibility
+## Compability
 | Teknologi atau komponen | Keterangan |
 |---|---|
 | MariaDB InnoDB | Mendukung `CHECK TABLE`; opsi tertentu bergantung pada versi. `CHECKSUM TABLE EXTENDED` dapat digunakan untuk menghitung checksum. |
@@ -133,9 +133,9 @@ CHECKSUM TABLE Peminjaman EXTENDED;
 | MariaDB MyISAM | Mendukung pemeriksaan tabel dan *live checksum* jika dikonfigurasi. |
 | MariaDB CSV | `CHECK TABLE` dapat digunakan untuk memeriksa tabel CSV. |
 
-# Reference
-MariaDB. (n.d.). *Table statements*. https://mariadb.com/docs/server/reference/sql-statements/table-statements
-MariaDB. (n.d.). *CHECK TABLE*. https://mariadb.com/docs/server/reference/sql-statements/table-statements/check-table
-MariaDB. (n.d.). *CHECKSUM TABLE*. https://mariadb.com/docs/server/reference/sql-statements/table-statements/checksum-table
+## Reference
+MariaDB. (n.d.). *Table statements*. Retrieved December 28,2026, from https://mariadb.com/docs/server/reference/sql-statements/table-statements
+MariaDB. (n.d.). *CHECK TABLE*. Retrieved December 28,2026, from https://mariadb.com/docs/server/reference/sql-statements/table-statements/check-table
+MariaDB. (n.d.). *CHECKSUM TABLE*. Retrieved December 28,2026, from https://mariadb.com/docs/server/reference/sql-statements/table-statements/checksum-table
 
 
