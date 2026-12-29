@@ -1,9 +1,9 @@
 ---
-date: 2026-12-27
+date: 2026-12-25 08:10:00 +0700
 title: "MariaDB (Update)"
 group: "MariaDB"
 sorts: 1
-terms: "programing"
+terms: "query language"
 owner: Shanaya Maudy Ayunda
 description: "Dokumentasi perintah UPDATE pada MariaDB untuk mengubah data dalam tabel database."
 ---
