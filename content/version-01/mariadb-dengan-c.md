@@ -3,9 +3,9 @@ date: 2026-12-28T23:51:00+07:00
 title: "Koneksi MariaDB dengan C# dan .NET"
 group: "MariaDB"
 sorts: ""
-terms: "database"
+terms: "programming"
 owner: Muhamad Rayhan Athallah
-description: "Panduan dan dokumentasi teknis mengenai cara menghubungkan aplikasi C# dan .NET ke basis data MariaDB menggunakan MySqlConnector, lengkap dengan contoh operasi CRUD dasar."
+description: "Panduan dan dokumentasi teknis mengenai cara menghubungkan aplikasi C# dan .NET ke basis data MariaDB menggunakan MySqlConnector, lengkap dengan contoh operasi CRUD dasar, keamanan, spesifikasi, kompatibilitas, dan referensi."
 ---
 
 ## General
@@ -23,14 +23,14 @@ Berikut adalah atribut utama yang digunakan dalam koneksi MariaDB pada C# dan .N
 - **Kelas Koneksi:** `MySqlConnection` (mengelola sesi dan koneksi fisik/pool ke server MariaDB)
 - **Kelas Perintah:** `MySqlCommand` (menjalankan pernyataan SQL seperti `SELECT`, `INSERT`, `UPDATE`, `DELETE`, dan DDL)
 - **Kelas Pembaca Data:** `MySqlDataReader` (membaca aliran baris data hasil kueri `SELECT` secara *forward-only*)
-- **Parameterisasi:** `MySqlParameter` melalui `cmd.Parameters.AddWithValue()` untuk mencegah serangan *SQL Injection*
+- **Parameterisasi:** `MySqlParameter` melalui `cmd.Parameters.AddWithValue()` atau `cmd.Parameters.Add()` dengan tipe eksplisit untuk mencegah serangan *SQL Injection*
 - **Connection String Keys:**
   - `Server`: Alamat host atau IP server MariaDB (contoh: `localhost` atau `127.0.0.1`)
   - `Port`: Port jaringan MariaDB (bawaan: `3306`)
   - `Database`: Nama skema basis data tujuan
   - `User ID` / `Uid`: Nama pengguna basis data
   - `Password` / `Pwd`: Kata sandi pengguna basis data
-  - `SslMode`: Pengaturan enkripsi SSL/TLS (contoh: `Preferred`, `Required`, `None`)
+  - `SslMode`: Pengaturan enkripsi SSL/TLS (contoh: `Preferred`, `Required`, `VerifyCA`, `VerifyFull`, `None`)
 
 ## Example
 
@@ -53,7 +53,7 @@ class Program
 {
     static async Task Main()
     {
-        string connectionString = "Server=localhost;Port=3306;Database=kampus_db;User ID=root;Password=password_anda;";
+        string connectionString = "Server=localhost;Port=3306;Database=kampus_db;User ID=root;Password=password_anda;SslMode=Preferred;";
 
         await using var connection = new MySqlConnection(connectionString);
         await connection.OpenAsync();
@@ -68,6 +68,8 @@ class Program
 Membuat tabel baru (`CREATE TABLE`) di dalam basis data MariaDB menggunakan `ExecuteNonQueryAsync`.
 
 ```csharp
+using System;
+using System.Threading.Tasks;
 using MySqlConnector;
 
 static async Task CreateTableAsync(MySqlConnection connection)
@@ -91,6 +93,8 @@ static async Task CreateTableAsync(MySqlConnection connection)
 Menyisipkan data baru (`INSERT`) menggunakan parameterisasi kueri untuk keamanan dan efisiensi.
 
 ```csharp
+using System;
+using System.Threading.Tasks;
 using MySqlConnector;
 
 static async Task InsertDataAsync(MySqlConnection connection, string nim, string nama, string jurusan)
@@ -98,9 +102,9 @@ static async Task InsertDataAsync(MySqlConnection connection, string nim, string
     string query = "INSERT INTO mahasiswa (nim, nama, jurusan) VALUES (@nim, @nama, @jurusan);";
 
     await using var command = new MySqlCommand(query, connection);
-    command.Parameters.AddWithValue("@nim", nim);
-    command.Parameters.AddWithValue("@nama", nama);
-    command.Parameters.AddWithValue("@jurusan", jurusan);
+    command.Parameters.Add("@nim", MySqlDbType.VarChar, 20).Value = nim;
+    command.Parameters.Add("@nama", MySqlDbType.VarChar, 100).Value = nama;
+    command.Parameters.Add("@jurusan", MySqlDbType.VarChar, 100).Value = jurusan;
 
     int rowsAffected = await command.ExecuteNonQueryAsync();
     Console.WriteLine($"{rowsAffected} baris data berhasil ditambahkan.");
@@ -113,6 +117,7 @@ Membaca dan menampilkan seluruh baris data (`SELECT`) menggunakan `MySqlDataRead
 
 ```csharp
 using System;
+using System.Threading.Tasks;
 using MySqlConnector;
 
 static async Task ReadDataAsync(MySqlConnection connection)
@@ -140,6 +145,7 @@ Memperbarui (`UPDATE`) dan menghapus (`DELETE`) data berdasarkan kriteria terten
 
 ```csharp
 using System;
+using System.Threading.Tasks;
 using MySqlConnector;
 
 static async Task UpdateAndDeleteAsync(MySqlConnection connection)
@@ -148,8 +154,8 @@ static async Task UpdateAndDeleteAsync(MySqlConnection connection)
     string updateQuery = "UPDATE mahasiswa SET jurusan = @jurusan WHERE nim = @nim;";
     await using (var updateCmd = new MySqlCommand(updateQuery, connection))
     {
-        updateCmd.Parameters.AddWithValue("@jurusan", "Sistem Informasi");
-        updateCmd.Parameters.AddWithValue("@nim", "2026001");
+        updateCmd.Parameters.Add("@jurusan", MySqlDbType.VarChar, 100).Value = "Sistem Informasi";
+        updateCmd.Parameters.Add("@nim", MySqlDbType.VarChar, 20).Value = "2026001";
         int updatedRows = await updateCmd.ExecuteNonQueryAsync();
         Console.WriteLine($"{updatedRows} baris berhasil diperbarui.");
     }
@@ -158,12 +164,40 @@ static async Task UpdateAndDeleteAsync(MySqlConnection connection)
     string deleteQuery = "DELETE FROM mahasiswa WHERE nim = @nim;";
     await using (var deleteCmd = new MySqlCommand(deleteQuery, connection))
     {
-        deleteCmd.Parameters.AddWithValue("@nim", "2026001");
+        deleteCmd.Parameters.Add("@nim", MySqlDbType.VarChar, 20).Value = "2026001";
         int deletedRows = await deleteCmd.ExecuteNonQueryAsync();
         Console.WriteLine($"{deletedRows} baris berhasil dihapus.");
     }
 }
 ```
+
+## Security and Privacy
+
+Penerapan koneksi basis data pada aplikasi C# dan .NET harus memperhatikan aspek keamanan serta privasi data berikut:
+
+- **Pencegahan SQL Injection:** Selalu gunakan parameterisasi kueri (`MySqlParameter` dengan tipe data eksplisit) alih-alih menggabungkan string SQL secara langsung.
+- **Enkripsi Transport (TLS/SSL):** Aktifkan `SslMode=Required`, `VerifyCA`, atau `VerifyFull` untuk koneksi lintas jaringan agar kredensial dan muatan data tidak terekspos saat transmisi.
+- **Manajemen Kredensial & Rahasia:** Jangan menyimpan *connection string* berisi kata sandi di dalam kode sumber atau repositori Git. Gunakan *User Secrets* saat pengembangan, *Environment Variables*, atau *vault* terkelola di produksi.
+- **Prinsip Hak Akses Minimum (*Least Privilege*):** Hindari penggunaan akun `root` untuk aplikasi produksi; buat pengguna basis data khusus dengan izin terbatas sesuai kebutuhan (misalnya hanya `SELECT`, `INSERT`, `UPDATE`).
+- **Privasi & Audit Data:** Terapkan penyamaran/masking pada log aplikasi agar data sensitif (seperti identitas mahasiswa atau token) tidak tercatat, serta batasi akses baca ke tabel PII.
+
+## Technical Summary
+
+`MySqlConnector` mengimplementasikan antarmuka standar ADO.NET (`DbConnection`, `DbCommand`, `DbDataReader`) dengan arsitektur asinkron native tanpa bergantung pada pustaka C/C++ pihak ketiga. Setiap pemanggilan `OpenAsync()` mengambil atau membuat koneksi dari *connection pool* internal berdasarkan kombinasi *connection string* yang identik, sehingga mengurangi latensi *handshake* TCP/TLS.
+
+Penggunaan `await using` memastikan pelepasan sumber daya deterministik (mengembalikan koneksi ke *pool* dan menutup *reader*/*command* secara aman). Untuk operasi multi-pernyataan yang harus bersifat atomik, transaksi dapat dikelola menggunakan `BeginTransactionAsync()`, `CommitAsync()`, dan `RollbackAsync()`.
+
+## Spesifications
+
+| Aspek Spesifikasi | Detail |
+| :--- | :--- |
+| **Nama Pustaka** | `MySqlConnector` (NuGet Package) |
+| **Antarmuka Inti** | ADO.NET (`IDbConnection`, `DbConnection`, `DbCommand`, `DbDataReader`) |
+| **Model Eksekusi** | Asinkron (`async`/`await`) & sinkron, *forward-only streaming reader* |
+| **Manajemen Koneksi** | Built-in *Connection Pooling* berbasis *connection string* |
+| **Keamanan Kueri** | *Parameterized queries* / *prepared statements* |
+| **Protokol & Port Bawaan** | Protokol klien-server MariaDB/MySQL, port TCP `3306` |
+| **Enkripsi Koneksi** | TLS/SSL melalui opsi `SslMode` |
 
 ## Compability
 
@@ -181,3 +215,4 @@ Berikut adalah tabel kompatibilitas penggunaan `MySqlConnector` pada C# dan .NET
 ## Reference
 
 - MariaDB Foundation. (n.d.). *Connect with .NET / C# (MySqlConnector)*. MariaDB Documentation. https://mariadb.com/docs/
+- MySqlConnector Authors. (n.d.). *MySqlConnector documentation*. https://mysqlconnector.net/ 
