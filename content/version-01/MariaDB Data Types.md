@@ -397,14 +397,4 @@ MariaDB menggunakan perintah SQL untuk mendeklarasikan tipe data dan mengisi dat
 | Contoh `XMLTYPE` | 12.3 atau lebih baru | Tidak dapat dijalankan di versi sebelumnya |
 
 ## Reference
-- MariaDB. (n.d.). *Data types*. MariaDB Documentation. https://mariadb.com/docs/server/reference/data-types
-- MariaDB. (n.d.). *Data type storage requirements*. MariaDB Documentation. https://mariadb.com/docs/server/reference/data-types/data-type-storage-requirements
-- MariaDB. (n.d.). *AUTO_INCREMENT*. MariaDB Documentation. https://mariadb.com/docs/server/reference/data-types/auto_increment
-- MariaDB. (n.d.). *AUTO_INCREMENT FAQ*. MariaDB Documentation. https://mariadb.com/docs/server/reference/data-types/auto_increment-faq
-- MariaDB. (n.d.). *NULL values*. MariaDB Documentation. https://mariadb.com/docs/server/reference/data-types/null-values
-- MariaDB. (n.d.). *ROW TYPE OF*. MariaDB Documentation. https://mariadb.com/docs/server/reference/data-types/row-type-of
-- MariaDB. (n.d.). *SERIAL*. MariaDB Documentation. https://mariadb.com/docs/server/reference/data-types/serial
-- MariaDB. (n.d.). *TYPE OF*. MariaDB Documentation. https://mariadb.com/docs/server/reference/data-types/type-of
-- MariaDB. (n.d.). *Numeric data types*. MariaDB Documentation. https://mariadb.com/docs/server/reference/data-types/numeric-data-types
-- MariaDB. (n.d.). *Date and time data types*. MariaDB Documentation. https://mariadb.com/docs/server/reference/data-types/date-and-time-data-types
-- MariaDB. (n.d.). *String data types*. MariaDB Documentation. https://mariadb.com/docs/server/reference/data-types/string-data-types
+MariaDB. (n.d.). *Data types*. MariaDB Documentation. https://mariadb.com/docs/server/reference/data-types
