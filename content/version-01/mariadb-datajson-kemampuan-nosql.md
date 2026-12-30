@@ -92,6 +92,5 @@ Path JSON diawali `$`. Fitur yang tersedia bergantung pada versi MariaDB Server.
 
 ## Reference
 
-list of reference for documentation compilation, Use APA Style of citation
 - ref 1: MariaDB. (n.d.-b). NoSQL. MariaDB Documentation. https://mariadb.com/docs/server/reference/sql-structure/nosql
 - ref 2: MariaDB. (n.d.-c). SQL structure. MariaDB Documentation. https://mariadb.com/docs/server/reference/sql-structure
