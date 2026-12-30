@@ -3,7 +3,7 @@ date: 2026-12-29T09:00:00+07:00
 title: MariaDB, Joins, Subqueries, Set
 group: MariaDB
 sorts: 15
-terms: Programing
+terms: Database
 owner: Muhammad Taqy Asyam 
 description: Dokumentasi MariaDB bagian Joins, Subqueries, Set. Berisi fitur-fitur/properti yang dimilikinya beserta penjelasan dan juga contoh.
 ---
@@ -16,6 +16,11 @@ description: Dokumentasi MariaDB bagian Joins, Subqueries, Set. Berisi fitur-fit
 - Set : SQL juga menyediakan beberapa operasi himpunan untuk menggabungkan baris dari dua tabel atau lebih, termasuk UNION, UNION ALL, INTERSECT, dan EXCEPT. Operasi-operasi ini sangat penting ketika berurusan dengan basis data besar di mana data tersebar di beberapa tabel dan kita perlu melakukan operasi berbasis himpunan.
 
 ## Attribute
+UNION : Atribut yang menggabungkan baris dari dua kueri atau lebih dan menghapus duplikat.
+UNION ALL : Atribut yang lebih besar jangkauan nya dibanding Union,karena menggabungkan semua baris termasuk duplikat.
+EXCEPT : Atribut yang mengambil baris dari kueri pertama yang tidak ada di kueri kedua.
+SELECT : Atribut yang berfungsi untuk membaca data.
+DELETE : Atribut yang berfungsi untuk menghapus baris.
 
 ## Example
 
@@ -26,7 +31,6 @@ FROM Books
 INNER JOIN Authors ON Books.author_id = Authors.id
 INNER JOIN Publishers ON Books.publisher_id = Publishers.id;
 ```
-
 ###  Code Snipet 2 : Kode Subkueri
 ```
 SELECT title, price
