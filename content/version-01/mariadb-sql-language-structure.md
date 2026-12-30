@@ -3,7 +3,7 @@ date: 2026-12-27T09:00:00+07:00
 title: "Struktur Bahasa SQL di MariaDB"
 group: "MariaDB"
 sorts: 1
-terms: "programming"
+terms: "query language"
 owner: Wafa Azizah
 description: "Aturan dasar penulisan SQL di MariaDB"
 ---
@@ -25,7 +25,7 @@ SQL Language Structure membahas konsep, aturan sintaks, dan unsur umum yang menj
 
 Contoh dengan tema perpustakaan.
 
-###  code snipet 1
+###  code snippet 1
 
 Literal teks dan angka.
 
@@ -33,7 +33,7 @@ Literal teks dan angka.
 SELECT 'Perpustakaan', 25, -3.5;
 ```
 
-###  code snipet 2
+###  code snippet 2
 
 Literal tanggal dan boolean. `TRUE` bernilai 1 dan `FALSE` bernilai 0.
 
@@ -41,7 +41,7 @@ Literal tanggal dan boolean. `TRUE` bernilai 1 dan `FALSE` bernilai 0.
 SELECT DATE '2026-12-27', TRUE, FALSE;
 ```
 
-###  code snipet 3
+###  code snippet 3
 
 Identifier yang mengandung spasi diapit backtick.
 
@@ -52,7 +52,7 @@ CREATE TABLE `daftar buku` (
 );
 ```
 
-###  code snipet 4
+###  code snippet 4
 
 Menunjuk kolom secara lengkap.
 
@@ -64,7 +64,7 @@ SELECT perpus.anggota.nama
 FROM perpus.anggota;
 ```
 
-###  code snipet 5
+###  code snippet 5
 
 Membuat dan memakai variabel.
 
@@ -85,7 +85,7 @@ Teks ditulis dengan tanda kutip, sedangkan identifier dapat diapit backtick. Pek
 
 Materi ini mengikuti dokumentasi MariaDB Server bagian SQL Language Structure.
 
-## Compability
+## Compatibility
 
 | Teknologi | Kesesuaian |
 |---|---|
