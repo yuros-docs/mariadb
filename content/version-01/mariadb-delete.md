@@ -3,7 +3,7 @@ date: 2026-12-27T14:00:00+07:00
 title: "Mariadb Delete"
 group: "Mariadb"
 sorts: 8 (Table Statements)
-terms: "programing"
+terms: "database"
 owner: Refa Medina
 description: "Dokumentasi 5 contoh Mariadb Delete"
 ---
