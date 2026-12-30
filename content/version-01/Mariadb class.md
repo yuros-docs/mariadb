@@ -18,47 +18,74 @@ MariaDB Server memakai model Client-Server yang dibagi ke beberapa lapisan (laye
 
 ## Example
 
-Conain of example of code
+### Contoh kode 1
+```
+CREATE DATABASE IF NOT EXISTS sekolah;
 
-###  Cek versi MariaDB Server
-SELECT VERSION() AS versi_mariadb;
+USE sekolah;
 
-###  SHOW ENGINES;
-
-SHOW VARIABLES LIKE 'default_storage_engine';
-
-
-###  DROP TABLE IF EXISTS produk;
-
-CREATE TABLE produk (
+CREATE TABLE IF NOT EXISTS siswa (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nama VARCHAR(100) NOT NULL,
-    kategori VARCHAR(50) NOT NULL,
-    harga INT NOT NULL,
-    INDEX idx_kategori (kategori)
-) ENGINE=InnoDB;
+    umur INT,
+    alamat VARCHAR(150),
+    jurusan VARCHAR(50)
+);
 
-INSERT INTO produk (nama, kategori, harga) VALUES
-('Mouse Wireless', 'Elektronik', 150000),
-('Keyboard Mechanical', 'Elektronik', 450000),
-('Buku Algoritma', 'Buku', 85000),
-('Botol Minum', 'Aksesoris', 60000);
+DESCRIBE siswa;
+```
 
--- Lihat rencana eksekusi dari Query Optimizer
-EXPLAIN SELECT * FROM produk WHERE kategori = 'Elektronik';
+### contoh kode 2
+```
+USE sekolah;
 
-###  Cek mode thread handling (one-thread-per-connection atau pool-of-threads)
-SHOW VARIABLES LIKE 'thread_handling';
+INSERT INTO siswa (nama, umur, alamat, jurusan)
+VALUES
+('Andi', 20, 'Jakarta', 'Informatika'),
+('Budi', 21, 'Bandung', 'Sistem Informasi'),
+('Citra', 19, 'Surabaya', 'Informatika'),
+('Dina', 20, 'Semarang', 'Manajemen'),
+('Eko', 22, 'Yogyakarta', 'Informatika');
 
+SELECT * FROM siswa;
+```
 
-###  InnoDB untuk data transaksi (ACID, bisa rollback)
-CREATE TABLE transaksi (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nama_pembeli VARCHAR(100) NOT NULL,
-    total INT NOT NULL
-) ENGINE=InnoDB;
+###contoh kode 3
+```
+USE sekolah;
 
-## Security and Privacy
+SELECT nama, umur, jurusan
+FROM siswa
+WHERE jurusan = 'Informatika'
+AND umur >= 20
+ORDER BY nama ASC;
+```
+
+### Contoh Kode 4
+
+```
+USE sekolah;
+
+UPDATE siswa
+SET alamat = 'Tangerang Selatan',
+    umur = 21
+WHERE id = 1;
+
+SELECT * FROM siswa
+WHERE id = 1;
+```
+
+### contoh Kode 5
+```
+USE sekolah;
+
+DELETE FROM siswa
+WHERE id = 5;
+
+SELECT * FROM siswa;
+```
+
+### Security and Privacy
 
 MariaDB menyediakan perlindungan untuk data yang bergerak di jaringan dan data yang tersimpan di disk (dokumen enkripsi). Fitur itu baru bekerja setelah administrator mengonfigurasinya
 
