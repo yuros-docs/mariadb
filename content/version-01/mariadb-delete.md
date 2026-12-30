@@ -30,28 +30,28 @@ QUICK: Mengoptimalkan operasi penghapusan pada kondisi tertentu.
 
 
 
-###  contoh 1:
+###  contoh 1: Hapus Data Berdasarkan ID
 
 ```
 DELETE FROM mahasiswa
 WHERE id = 5;
 ```
 
-###  contoh 2:
+###  contoh 2: Hapus Data Berdasarkan Jurusan
 
 ```
 DELETE FROM mahasiswa
 WHERE jurusan = 'Informatika';
 ```
 
-###  contoh 3:
+###  contoh 3: Hapus 2 Baris Pertama
 
 ```
 DELETE FROM mahasiswa
 LIMIT 2;
 ```
 
-###  contoh 4:
+###  contoh 4: Hapus Data Terakhir Berdasarkan ID
 
 ```
 DELETE FROM mahasiswa
@@ -59,7 +59,7 @@ ORDER BY id DESC
 LIMIT 1;
 ```
 
-###  contoh 5:
+###  contoh 5: Hapus Data dan Kembalikan Hasilnya
 
 ```
 DELETE FROM mahasiswa
