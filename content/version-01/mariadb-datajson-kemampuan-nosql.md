@@ -1,8 +1,8 @@
 ---
 date: 2026-12-24T09:00:00+07:00
 title: "MariaDB Data JSON dan Kemampuan NoSQL"
-group: 3C
-sorts: 1
+group: MariaDB
+sorts: 4
 terms: "programing"
 owner: ALIFIA BUNGA HUMAIRA
 description: "Menyimpan data fleksibel dengan JSON dan fitur NoSQL di MariaDB"
