@@ -8,6 +8,8 @@
 | owner | Sabrina Aulia Hafazah |
 | description | Penjelasan memperbaiki table rusak |
 
+---
+
 ## General
 
 MariaDB, sistem manajemen basis data yang digunakan untuk menyimpan, mengelola, dan mengakses data. Dalam mariaDB tabel dapat mengalami kerusakan yang menyebabkan data sulit dibaca atau diakses 
