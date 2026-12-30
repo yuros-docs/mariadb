@@ -1,11 +1,11 @@
 ---
-Date: 2026-12-28T18:30:00+0700
-Title: "MariaDB Quickstart Guides"
-Group: "MariaaDB"
-Sorts: 2
-Terms: "Programming"
-Owner: Aulia Hersyafira Harahap 
-Description: "Penjelasan singkat mengenai panduan cepat (Quickstart guides)"
+date: 2026-12-28T18:30:00+0700
+title: "MariaDB Quickstart Guides"
+group: "MariaaDB"
+sorts: 2
+terms: "Programming"
+owner: Aulia Hersyafira Harahap 
+description: "Penjelasan singkat mengenai panduan cepat (Quickstart guides)"
 ---
 
 ## General
@@ -26,7 +26,8 @@ MariaDB Quickstart Guides adalah kumpulan panduan singkat untuk mulai menggunaka
 | Pengelolaan data | impor data, backup dengan mariadb-dump , restore, indeks |
 | Lainnya | variabel sistem dan status, pengembangan aplikasi database |
 
-## Example:
+## Example
+
 1. Instalasi MariaDB di Debian atau Ubuntu dan pengamanan awal:
 ```
 sudo apt update
