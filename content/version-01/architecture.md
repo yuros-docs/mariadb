@@ -3,9 +3,9 @@ date: 2026-12-24T09:00:00+07:00
 title: "architecture"
 group: "mariadb"
 sorts: 37
-terms: "programing"
+terms: "database"
 owner: Aston Kelana Untara
-description: "content description"
+description: "dokumentasi mariadb architecture"
 ---
 
 ## General
@@ -192,89 +192,54 @@ Ketersediaan      : Dapat ditingkatkan melalui replikasi, cluster, monitoring, d
 ```
 ## Compability
 
-Primary/Replica:
-- Enterprise Server 10.3+ dan MaxScale 2.5+.
-- Halaman prosedur Primary/Replica mencantumkan Enterprise Server 10.4, 10.5, 10.6, dan 11.4 sebagai versi yang dibahas.
-- Replikasi mendukung asynchronous atau semi-synchronous.
+| Topologi | Kombinasi Versi / Komponen | Catatan & Karakteristik |
+| --- | --- | --- |
+| Primary/Replica | Enterprise Server 10.3+ & MaxScale 2.5+; prosedur membahas 10.4, 10.5, 10.6, dan 11.4 | Replikasi mendukung asynchronous atau semi-synchronous |
+| Galera Cluster | Enterprise Server 10.3+ & MaxScale 2.5+ (ringkasan); prosedur membahas 10.4, 10.5, 10.6, dan 11.4 | Menggunakan InnoDB dan Galera/wsrep |
+| ColumnStore Object Storage | Enterprise Server 10.5 + ColumnStore 5 + MaxScale 2.5; atau Enterprise Server 10.6 + ColumnStore 23.02 + MaxScale 22.08 | Penyimpanan objek untuk ColumnStore |
+| HTAP | Enterprise Server 10.5 + ColumnStore 5 + MaxScale 2.5; atau Enterprise Server 10.6 + ColumnStore 23.02 + MaxScale 22.08 | InnoDB untuk transaksi, ColumnStore untuk analitik |
+| Spider | Enterprise Server 10.3+ & Enterprise Spider | Topologi federated/sharded pada ringkasan arsitektur |
 
-Galera Cluster:
-- Enterprise Server 10.3+ dan MaxScale 2.5+ pada ringkasan topologi.
-- Halaman prosedur Galera mencantumkan Enterprise Server 10.4, 10.5, 10.6, dan 11.4 dalam daftar versi yang dibahas.
-- Menggunakan InnoDB dan Galera/wsrep.
+| Aspek | Detail |
+| --- | --- |
+| Kebijakan umum | Dukungan OS berbeda tiap produk/versi; rujukan resmi ada di halaman Compatibility (Architecture) → MariaDB plc Engineering Policies (bukan satu daftar untuk semua topologi) |
+| Contoh OS (Galera + Enterprise Server + MaxScale 25.01) | AlmaLinux 8 & 9; Debian 11 & 12; RHEL 8 & 9; Red Hat UBI 8; Rocky Linux 8 & 9; SLES 15; Ubuntu 20.04 LTS, 22.04 LTS, & 24.04 LTS |
+| Arsitektur CPU | Berbeda per distribusi, termasuk `x86_64`, `ARM64`, dan pada beberapa distribusi `PPC64LE` |
 
-ColumnStore Object Storage:
-- Enterprise Server 10.5 + Enterprise ColumnStore 5 + MaxScale 2.5.
-- Enterprise Server 10.6 + Enterprise ColumnStore 23.02 + MaxScale 22.08.
-
-HTAP:
-- Enterprise Server 10.5 + Enterprise ColumnStore 5 + MaxScale 2.5.
-- Enterprise Server 10.6 + Enterprise ColumnStore 23.02 + MaxScale 22.08.
-- InnoDB menangani transaksi dan ColumnStore menangani analitik.
-
-Spider:
-- Enterprise Server 10.3+ dan Enterprise Spider untuk topologi federated/sharded yang dijelaskan pada ringkasan arsitektur.
-
-B. Sistem operasi
-
-Dukungan sistem operasi berbeda menurut produk dan versi. Halaman Compatibility pada dokumentasi Architecture merujuk ke MariaDB plc Engineering Policies untuk daftar resmi. Karena itu, jangan menganggap satu daftar OS berlaku bagi semua topologi.
-
-Sebagai contoh, halaman Galera Cluster dengan Enterprise Server dan MaxScale 25.01 mencantumkan:
-- AlmaLinux 8 dan 9.
-- Debian 11 dan 12.
-- Red Hat Enterprise Linux 8 dan 9.
-- Red Hat UBI 8.
-- Rocky Linux 8 dan 9.
-- SUSE Linux Enterprise Server 15.
-- Ubuntu 20.04 LTS, 22.04 LTS, dan 24.04 LTS.
-- Arsitektur CPU yang dicantumkan berbeda menurut distribusi, termasuk x86_64, ARM64, dan pada beberapa distribusi PPC64LE.
-
-C. Batas kompatibilitas yang perlu diperiksa
-
-- Pastikan versi Enterprise Server cocok dengan versi ColumnStore dan MaxScale yang dipilih.
-- Pastikan sistem operasi dan arsitektur CPU masuk daftar dukungan untuk kombinasi produk tersebut.
-- Galera memerlukan InnoDB untuk Enterprise Cluster.
-- HTAP memerlukan konfigurasi cross-engine JOIN agar query dapat menggabungkan tabel InnoDB dan ColumnStore.
-- ColumnStore Object Storage membutuhkan layanan object storage yang kompatibel dengan S3 serta shared local storage untuk direktori Storage Manager sesuai rancangan topologi.
-- Spider memerlukan komponen Enterprise Spider dan konfigurasi node data yang sesuai.
-- Jumlah node cluster memengaruhi quorum dan ketersediaan. Ikuti persyaratan jumlah node pada dokumentasi topologi yang digunakan.
+| Area Pemeriksaan | Batas Kompatibilitas / Persyaratan |
+| --- | --- |
+| Kesesuaian versi | Pastikan versi Enterprise Server cocok dengan versi ColumnStore dan MaxScale yang dipilih |
+| OS & CPU | Pastikan OS dan arsitektur CPU masuk daftar dukungan kombinasi produk |
+| Galera | Memerlukan InnoDB untuk Enterprise Cluster |
+| HTAP | Memerlukan konfigurasi cross-engine JOIN untuk menggabungkan tabel InnoDB dan ColumnStore |
+| ColumnStore Object Storage | Membutuhkan layanan object storage kompatibel S3 serta shared local storage untuk direktori Storage Manager sesuai rancangan |
+| Spider | Memerlukan komponen Enterprise Spider dan konfigurasi node data yang sesuai |
+| Quorum & ketersediaan | Jumlah node cluster memengaruhi quorum dan ketersediaan; ikuti persyaratan dokumentasi topologi |
 
 ## Reference
 
-1. MariaDB Server - Architecture
-   https://mariadb.com/docs/server/architecture
+MariaDB Foundation. (n.d.). *ColumnStore object storage*. https://mariadb.com/docs/server/architecture/topologies/columnstore-object-storage
 
-2. Topologies
-   https://mariadb.com/docs/server/architecture/topologies
+MariaDB Foundation. (n.d.). *Compatibility*. https://mariadb.com/docs/server/architecture/topologies/compatibility
 
-3. Topologies Overview
-   https://mariadb.com/docs/server/architecture/topologies/topologies-overview
+MariaDB Foundation. (n.d.). *Galera cluster*. https://mariadb.com/docs/server/architecture/topologies/galera-cluster
 
-4. Compatibility
-   https://mariadb.com/docs/server/architecture/topologies/compatibility
+MariaDB Foundation. (n.d.). *HTAP*. https://mariadb.com/docs/server/architecture/topologies/htap
 
-5. Server Constraints
-   https://mariadb.com/docs/server/architecture/server-constraints
+MariaDB Foundation. (n.d.). *Installing primary/replica*. https://mariadb.com/docs/server/architecture/topologies/primary-replica
 
-6. Server Constraints Overview
-   https://mariadb.com/docs/server/architecture/server-constraints/server-constraints-overview
+MariaDB Foundation. (n.d.). *MariaDB server - architecture*. https://mariadb.com/docs/server/architecture
 
-7. Storage Engines Overview
-   https://mariadb.com/docs/server/server-usage/storage-engines/storage-engines-storage-engines-overview
+MariaDB Foundation. (n.d.). *Server constraints*. https://mariadb.com/docs/server/architecture/server-constraints
 
-8. Installing Primary/Replica
-   https://mariadb.com/docs/server/architecture/topologies/primary-replica
+MariaDB Foundation. (n.d.). *Server constraints overview*. https://mariadb.com/docs/server/architecture/server-constraints/server-constraints-overview
 
-9. Galera Cluster
-   https://mariadb.com/docs/server/architecture/topologies/galera-cluster
+MariaDB Foundation. (n.d.). *Single node topologies*. https://mariadb.com/docs/server/architecture/topologies/single-node-topologies
 
-10. HTAP
-    https://mariadb.com/docs/server/architecture/topologies/htap
+MariaDB Foundation. (n.d.). *Spider storage engine*. https://mariadb.com/docs/server/architecture/topologies/spider-storage-engine
 
-11. ColumnStore Object Storage
-    https://mariadb.com/docs/server/architecture/topologies/columnstore-object-storage
+MariaDB Foundation. (n.d.). *Storage engines overview*. https://mariadb.com/docs/server/server-usage/storage-engines/storage-engines-storage-engines-overview
 
-12. Spider Storage Engine
-    https://mariadb.com/docs/server/architecture/topologies/spider-storage-engine
+MariaDB Foundation. (n.d.). *Topologies*. https://mariadb.com/docs/server/architecture/topologies
 
-13. Single Node Topologies
-    https://mariadb.com/docs/server/architecture/topologies/single-node-topologies
+MariaDB Foundation. (n.d.). *Topologies overview*. https://mariadb.com/docs/server/architecture/topologies/topologies-overview
