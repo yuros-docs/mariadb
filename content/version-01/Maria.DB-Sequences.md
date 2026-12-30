@@ -1,12 +1,12 @@
-| | |
-|---|---|
-| **date** | 2026-12-29 T09:00:00+07:00|
-| **title** | Maria.DB Sequences |
-| **group** | Maria.DB |
-| **sorts** | 9 |
-| **terms** | programing |
-| **owner** | Muhamad Zulfi Alfa Rhizzi |
-| **description** | Penjelasan umum, contoh penerapan, keamanan, dan kompatibilitas Maria.DB Sequences |
+---
+date: 2026-12-24T09:00:00+07:00
+title: "Maria.DB Sequences"
+group: "Maria.DB"
+sorts: 9
+terms: "programing"
+owner: Muhamad Zulfi Alfa Rhizzi
+description: "Penjelasan umum, contoh penerapan, keamanan, dan kompatibilitas Maria.DB Sequences"
+---
 
 ## General
 Sequence di MariaDB itu penghitung angka otomatis yang bisa dipakai buat ngisi primary key atau nomor urut, mirip AUTO_INCREMENT tapi kontrolnya lebih longgar. Kita bikin pakai CREATE SEQUENCE, ubah aturannya pakai ALTER SEQUENCE, hapus pakai DROP SEQUENCE, lalu ambil angkanya lewat fungsi kayak NEXT VALUE FOR/NEXTVAL(), PREVIOUS VALUE FOR/LASTVAL(), dan SETVAL().
@@ -50,11 +50,11 @@ Contoh 2 ini seq_tiket mulai dari 10 dan tiap dipanggil loncat 5. Baris NEXTVAL(
 ```
 CREATE SEQUENCE seq_invoice START WITH 1 INCREMENT BY 1;
 
-Anggap 500 sudah terpakai (TRUE), jadi NEXTVAL berikutnya keluar 501
+-- Anggap 500 sudah terpakai (TRUE), jadi NEXTVAL berikutnya keluar 501
 SELECT SETVAL(seq_invoice, 500, TRUE);
 SELECT NEXTVAL(seq_invoice);
 
-Kalau pakai FALSE, angka 500 itu sendiri yang akan keluar di NEXTVAL berikutnya
+-- Kalau pakai FALSE, angka 500 itu sendiri yang akan keluar di NEXTVAL berikutnya
 SELECT SETVAL(seq_invoice, 500, FALSE);
 SELECT NEXTVAL(seq_invoice);
 ```
@@ -68,12 +68,12 @@ CREATE SEQUENCE seq_harian
   INCREMENT BY 1
   NOCYCLE;
 
-Ubah jadi CYCLE dan naikkan batas atas
+-- Ubah jadi CYCLE dan naikkan batas atas
 ALTER SEQUENCE seq_harian
   MAXVALUE 1200
   CYCLE;
 
-Geser posisi sambil menandai putaran (round = 1)
+-- Geser posisi sambil menandai putaran (round = 1)
 SELECT SETVAL(seq_harian, 1199, 1, 1);
 SELECT NEXTVAL(seq_harian);
 ```
@@ -93,7 +93,13 @@ Conntoh terakhir ini baris pertama nyoba hapus sequence sedangkan (TEMPORARY) ka
 ## Technical Summary
 Sequence nyimpan angka urut di tabel satu baris dan nyiapin stoknya di memori biar cepat, sementara catatan angka terakhir cuma diingat di koneksi yang lagi aktif.
 
-## Compatibility
+## Spesifications
+- Perintah utama: CREATE SEQUENCE, ALTER SEQUENCE, dan DROP SEQUENCE.
+- Tersedia mulai MariaDB 10.3.
+- Opsi pengaturan: START WITH, INCREMENT BY, MINVALUE, MAXVALUE, CACHE, dan CYCLE.
+- Nilai diambil lewat NEXTVAL(), LASTVAL(), dan diatur lewat SETVAL().
+
+## Compability
 | Sistem/Database | Status | Catatan singkat |
 |--- |--- |--- |
 | MariaDB Server | Tersedia | Mendukung sintaks ANSI SQL, NEXTVAL(), dan mode Oracle |
@@ -101,4 +107,4 @@ Sequence nyimpan angka urut di tabel satu baris dan nyiapin stoknya di memori bi
 | Alat backup lama (mariadb-dump) | Terbatas | Bisa dibantu pakai tabel sequence, tapi aplikasi baru tetap pakai ALTER SEQUENCE |
 
 ## Reference
-MariaDB. (n.d.). Sequences. MariaDB Documentation. https://mariadb.com/docs/server/reference/sql-structure/sequences
+- ref 1: MariaDB. (n.d.). Sequences. MariaDB Documentation. https://mariadb.com/docs/server/reference/sql-structure/sequences
