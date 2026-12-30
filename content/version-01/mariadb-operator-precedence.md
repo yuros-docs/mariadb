@@ -1,9 +1,9 @@
 ---
-date: 2026-12-27 19:22:00 +0700
+date: 2026-12-24T09:00:00+07:00
 title: mariadb-operator-precedence
 group: mariadb
 sorts: 11
-terms: programming
+terms: database
 owner: Anggita Nur Azzahra
 description: Dokumentasi urutan pengerjaan operator di MariaDB
 ---
