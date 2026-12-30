@@ -1,9 +1,9 @@
 ---
-date: 2026-12-28T18:30:00+0700
+date: 2026-12-28T18:30:00+07:00
 title: "MariaDB Quickstart Guides"
 group: "MariaaDB"
 sorts: 2
-terms: "Programming"
+terms: "database"
 owner: Aulia Hersyafira Harahap 
 description: "Penjelasan singkat mengenai panduan cepat (Quickstart guides)"
 ---
@@ -74,7 +74,7 @@ Keamanan MariaDB dimulai dengan menjalankan mariadb-secure-installation setelah 
 ## Technical Summary
 MariaDB menyediakan mariadb sebagai klien baris perintah bawaan, dengan opsi -u untuk nama pengguna, -p untuk kata sandi, dan -h untuk host. Pernyataan SQL umumnya diakhiri dengan ; atau \G. Kata kunci SQL dan nama kolom tidak membedakan huruf besar dan kecil, sedangkan nama database dan tabel membedakannya di Linux, tetapi umumnya tidak di Windows.
 
-## Specifications
+## Spesifications
 | Komponen | Keterangan |
 | --- | --- |
 | Port bawaan | 3306 |
