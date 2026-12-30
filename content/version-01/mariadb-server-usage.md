@@ -1,12 +1,15 @@
+- - -
+### date  : 2026-12-26T09:00:00+07:00
 ### title : Server Usage
 ### group : MariaDB
 ### sorts : 1
 ### terms : MariaDB, Server Usage, Basics, Backup and Restore, Tables, Partitioning Tables, Stored Routines, Storage Engines, Triggers and Events, User-Defined Functions, Views
 ### owner : Naura Poppy Kirana
 ### description : Dokumentasi mengenai penggunaan MariaDB Server yang mencakup dasar penggunaan server, pengelolaan database dan tabel, pencadangan data, serta fitur-fitur untuk mengelola dan mengoptimalkan database.
+- - -
 
 # Server Usage
-### Definisi
+## General
 Server Usage adalah bagian yang membahas cara menggunakan dan mengelola MariaDB Server untuk kebutuhan database sehari-hari. Materi ini mencakup berbagai perintah SQL, fungsi bawaan, serta fitur-fitur yang digunakan untuk membuat, mengatur, menyimpan, mencadangkan, dan mengelola data di dalam database.
 ### Basics
 Bagian ini memperkenalkan konsep-konsep dasar, perintah SQL yang sering digunakan, serta operasi penting sebagai langkah awal untuk mulai menggunakan database.
@@ -273,7 +276,8 @@ Perintah tersebut digunakan untuk menghapus semua data buku dari tabel books yan
 Dengan menggunakan kondisi tersebut, hanya buku yang memiliki ID penulis 2034 yang akan dihapus, sedangkan data buku milik penulis lain tetap tersimpan.
 
 Jika ingin menghapus data penulis tersebut sepenuhnya, kita juga perlu menghapus data yang sesuai dari tabel authors.
-### Attribute
+
+## Attribute
 Beberapa perintah dan istilah penting yang digunakan dalam Basic Queries MariaDB:
 
 mariadb: Program client bawaan MariaDB yang digunakan untuk terhubung ke MariaDB Server.
@@ -322,7 +326,7 @@ PRIMARY KEY: Menentukan kolom yang menjadi identitas unik setiap baris.
 
 \c: Membatalkan perintah yang sedang diketik di MariaDB Client.
 
-### 5 Example Basic Queries pada MariaDB
+## 5 Example Basic Queries pada MariaDB
 ### Code Snippet 1 - Membuat Database
 Perintah CREATE DATABASE digunakan untuk membuat database baru.
 
@@ -369,7 +373,7 @@ SET kelas = '10B'
 WHERE id = 1;
 
 mengubah kelas siswa dengan id 1 dari 10A menjadi 10B. Data siswa lainnya tidak ikut berubah.
-### Security and Privacy
+## Security and Privacy
 
 Dalam menggunakan MariaDB, terdapat beberapa hal yang perlu diperhatikan untuk menjaga keamanan data:
 
@@ -382,14 +386,14 @@ Berhati-hati menggunakan DROP TABLE: Perintah ini menghapus tabel beserta seluru
 Perhatikan penggunaan WHERE: Sebelum menjalankan UPDATE atau DELETE, pastikan kondisi WHERE sudah benar agar data lain tidak ikut berubah atau terhapus.
 
 Jaga informasi login: Jangan membagikan username dan password MariaDB kepada orang yang tidak berwenang.
-### Technical Summary
+## Technical Summary
 
 Basic Queries merupakan kumpulan perintah SQL dasar yang digunakan untuk mengelola database MariaDB.
 
 Melalui materi ini, kita mempelajari cara login ke MariaDB Server, membuat database dan tabel, memasukkan data, mengambil data, menggabungkan tabel, mengubah data, serta menghapus data.
 
 Perintah-perintah utama yang digunakan adalah CREATE DATABASE, CREATE TABLE, INSERT, SELECT, UPDATE, dan DELETE.
-### Specifications
+## Specifications
 
 Beberapa ketentuan dasar dalam penulisan perintah SQL MariaDB:
 
@@ -406,15 +410,14 @@ Primary key digunakan untuk memberikan identitas unik pada setiap baris.
 AUTO_INCREMENT dapat digunakan untuk menghasilkan nomor ID secara otomatis.
 
 WHERE digunakan untuk menentukan kondisi pada proses pencarian, perubahan, dan penghapusan data.
-### Compatibility
+## Compatibility
 
 MariaDB Client dapat digunakan untuk terhubung dan menjalankan perintah SQL pada MariaDB Server.
 
 Selain melalui MariaDB Client, MariaDB Server juga dapat diakses menggunakan program atau script dari bahasa pemrograman seperti PHP dengan bantuan API atau driver yang sesuai.
 
 Perintah SQL dasar seperti CREATE, INSERT, SELECT, UPDATE, dan DELETE juga dikenal dalam sistem database relasional lainnya, meskipun beberapa sintaks dan fitur tertentu dapat berbeda.
-### Reference
-
+## Reference
 MariaDB Documentation – Basic Queries
 
 MariaDB Documentation
@@ -539,7 +542,7 @@ Onsite Storage: Penyimpanan file backup di lokasi yang sama dengan lingkungan si
 Retention Requirements: Persyaratan mengenai jangka waktu penyimpanan data backup.
 ### Example
 Contoh berikut merupakan perintah dari dokumentasi MariaDB untuk menjalankan backup menggunakan MariaDB Enterprise Backup dengan enkripsi TLS.
-### Code Sneppit 1 - Melakukan Backup dengan Enkripsi TLS
+### Code Snippet  1 - Melakukan Backup dengan Enkripsi TLS
 Perintah mariadb-backup digunakan untuk menjalankan proses pencadangan database. Pada contoh ini, komunikasi dengan MariaDB Enterprise Server dilindungi menggunakan enkripsi TLS.
 ### Kode program:
 mariadb-backup --backup \
@@ -625,7 +628,7 @@ Penggunaan fitur-fitur tersebut perlu disesuaikan dengan konfigurasi server dan 
  W3school MariaDB Documentation – Forming a Backup Strategy
 
  ### Backup Optimization
- ### Definisi
+ ## General
 Membahas berbagai teknik untuk mengoptimalkan proses pencadangan dan pemulihan database MariaDB. Optimalisasi backup bertujuan untuk mengatasi kendala teknis yang dapat menghambat pemenuhan kebutuhan bisnis, seperti waktu pemulihan, keterbatasan ruang penyimpanan, penggunaan CPU, dan lamanya proses backup.
 
 Setiap teknik optimalisasi memiliki kelebihan dan konsekuensi tertentu. Oleh karena itu, risiko yang mungkin terjadi perlu dipahami sebelum menerapkan teknik tersebut.
@@ -961,7 +964,7 @@ Opsi pada baris perintah dapat digunakan untuk mempersempit kumpulan database at
 - --tables-file: Lokasi file yang berisi daftar tabel yang akan dimasukkan.
 
 ### mariadb-backup Overview
-### Definisi
+## General
 mariadb-backup adalah alat open source dari MariaDB untuk melakukan pencadangan fisik (physical backup) secara online pada tabel InnoDB, Aria, dan MyISAM.
 
 Sebelumnya, alat ini dikenal dengan nama mariabackup. mariadb-backup mendukung sistem operasi Linux dan Windows serta memungkinkan pencadangan ketika server sedang berjalan.
@@ -1080,7 +1083,7 @@ INI
 open_files_limit=65535
 
 Batas tersebut juga dapat diatur melalui file /etc/security/limits.conf.
-### Attribute
+## Attribute
 - --backup: Menjalankan proses pencadangan.
 - --prepare: Mempersiapkan backup agar siap dipulihkan.
 - --target-dir: Menentukan lokasi penyimpanan backup.
@@ -1089,21 +1092,21 @@ Batas tersebut juga dapat diatur melalui file /etc/security/limits.conf.
 - --binlog-info: Menyimpan informasi posisi binary log.
 - --open-files-limit: Mengatur batas jumlah file yang dapat dibuka.
 - --history: Mengaktifkan pencatatan riwayat backup.
-### Security and Privacy
+## Security and Privacy
 mariadb-backup mendukung enkripsi data dan membutuhkan akun khusus dengan hak akses yang sesuai. File backup harus dijaga keamanannya karena dapat berisi data penting dan sensitif.
-### Technical Summary
+## Technical Summary
 mariadb-backup merupakan alat pencadangan fisik MariaDB yang mendukung full, incremental, dan partial backup. Alat ini dapat digunakan pada Linux dan Windows serta mendukung enkripsi, Galera Cluster, dan berbagai storage engine.
-### Compatibility
+## Compatibility
 - Mendukung MariaDB dengan storage engine InnoDB, Aria, dan MyISAM.
 - Mendukung MyRocks.
 - Tersedia untuk Linux dan Windows.
 - Mendukung Galera Cluster.
 - Versi MariaDB Backup sebaiknya disesuaikan dengan versi MariaDB Server yang digunakan.
-### Reference
+## Reference
 - MariaDB Documentation - mariadb-backup Overview
 
 ### MariaDB Backup Options
-### Definisi 
+## General
 mariadb-backup (sebelumnya bernama mariabackup) adalah alat untuk melakukan backup database MariaDB menggunakan perintah melalui terminal.
 
 Dokumentasi ini membahas berbagai opsi atau perintah yang digunakan untuk membuat, menyiapkan, dan mengembalikan backup database, termasuk backup penuh, incremental, dan streaming.
@@ -1293,7 +1296,7 @@ LOCKLESS: Tidak didukung oleh MariaDB Server.
 --ssl-verify-server-cert: Mengaktifkan pemeriksaan sertifikat server.
 
 --tls-version: Menentukan versi protokol TLS yang boleh digunakan.
-### Security and Privacy
+## Security and Privacy
 
 Gunakan akun database dengan hak akses yang sesuai saat menjalankan backup.
 
@@ -1304,12 +1307,12 @@ Gunakan TLS (--ssl) untuk mengamankan koneksi antara mariadb-backup dan server.
 Simpan file sertifikat dan kunci pribadi TLS di lokasi yang aman.
 
 Sebelum melakukan restore, pastikan file backup berasal dari sumber yang benar dan sudah melalui proses --prepare.
-### Technical Summary
+## Technical Summary
 
 mariadb-backup menyediakan berbagai opsi untuk mengatur proses backup dan restore MariaDB. Opsi utamanya adalah --backup, --prepare, --copy-back, dan --move-back.
 
 Selain itu, tersedia opsi untuk backup incremental, pemilihan database dan tabel, streaming, kompresi, koneksi aman, serta pengaturan InnoDB.
-### Compatibility
+## Compatibility
 
 mariadb-backup sebelumnya dikenal dengan nama mariabackup.
 
@@ -1319,12 +1322,12 @@ Beberapa opsi lama sudah deprecated, dihapus, atau tidak lagi memiliki pengaruh 
 
 Dukungan opsi tertentu dapat berbeda tergantung versi MariaDB yang digunakan.
 
-### Reference
+## Reference
 
 MariaDB Backup Options
 
 ### Full Backup and Restore (mariadb-backup)
-### Definisi
+## General 
 mariadb-backup (sebelumnya bernama mariabackup) adalah alat yang digunakan untuk membuat dan mengembalikan cadangan database MariaDB.
 
 Ada dua jenis backup yang bisa dilakukan:
@@ -1441,7 +1444,7 @@ Contoh menggunakan rsync:
 rsync -avrP /var/mariadb/backup /var/lib/mysql/
 chown -R mysql:mysql /var/lib/mysql/
 
-### Security and Privacy
+## Security and Privacy
 
 Gunakan akun backup dengan hak akses yang sesuai.
 
@@ -1451,13 +1454,13 @@ Pastikan MariaDB Server dihentikan sebelum melakukan restore.
 
 Pastikan kepemilikan file dan folder sudah sesuai setelah restore.
 
-### Technical Summary
+## Technical Summary
 
 Full backup digunakan untuk membuat salinan lengkap database MariaDB. Prosesnya dilakukan dengan --backup, kemudian hasilnya disiapkan menggunakan --prepare.
 
 Untuk mengembalikan database, gunakan --copy-back atau --move-back. Restore juga bisa dilakukan menggunakan alat lain seperti rsync, asalkan backup sudah disiapkan dan server tujuan dihentikan.
 
-### Compatibility
+## Compatibility
 
 mariadb-backup sebelumnya bernama mariabackup.
 
@@ -1465,12 +1468,12 @@ Gunakan versi mariadb-backup yang sesuai dengan versi MariaDB sumber saat membua
 
 Fitur riwayat backup menggunakan tabel berbeda tergantung versi MariaDB.
 
-### Reference
+## Reference
 
 MariaDB - Full Backup and Restore
 
 ### Incremental Backup and Restore (mariadb-backup)
-### Definisi
+## General
 mariadb-backup (sebelumnya bernama mariabackup) menyediakan dua jenis backup, yaitu:
 
 Full Backup: Membuat salinan lengkap database ke folder kosong.
@@ -1663,7 +1666,7 @@ chown -R mysql:mysql /var/lib/mysql/
 
 Terakhir, jalankan kembali MariaDB Server.
 
-### Security and Privacy
+## Security and Privacy
 
 Gunakan akun backup dengan hak akses yang sesuai.
 
@@ -1673,7 +1676,7 @@ Pastikan MariaDB Server dihentikan sebelum melakukan restore.
 
 Periksa kepemilikan file setelah proses restore agar sesuai dengan pengguna MariaDB Server.
 
-### Technical Summary
+## Technical Summary
 
 Incremental backup digunakan untuk menyimpan perubahan data sejak backup sebelumnya. Proses ini menggunakan LSN untuk mendeteksi perubahan pada halaman data InnoDB.
 
@@ -1689,7 +1692,7 @@ Terapkan setiap incremental backup menggunakan --incremental-dir.
 
 Kembalikan hasil backup menggunakan --copy-back atau --move-back.
 
-### Compatibility
+## Compatibility
 
 mariadb-backup sebelumnya bernama mariabackup.
 
@@ -1699,11 +1702,11 @@ Pada MariaDB 11.0 dan versi sebelumnya, file checkpoint bernama xtrabackup_check
 
 Hak akses tabel riwayat backup bergantung pada operasi yang dilakukan.
 
-### Reference
+## Reference
 MariaDB - Incremental Backup and Restore
 
 ### Partial Backup and Restore (mariadb-backup)
-### Definisi
+## General
 mariadb-backup (sebelumnya bernama mariabackup) menyediakan fitur partial backup, yaitu proses mencadangkan database atau tabel tertentu saja, bukan seluruh database.
 
 Fitur ini dapat digunakan selama tabel atau partisi yang dicadangkan menggunakan InnoDB file-per-table tablespace.
@@ -1849,7 +1852,7 @@ SHOW CREATE TABLE db1.t1\G
 
 Setelah langkah-langkah tersebut selesai, tabel beserta indeks Full-Text-nya sudah berhasil dipulihkan.
 
-### Security and Privacy
+## Security and Privacy
 
 Batasi akses ke file backup karena dapat berisi data penting dari database.
 
@@ -1859,13 +1862,13 @@ Pastikan file backup berasal dari sumber tepercaya sebelum mengimpornya.
 
 Periksa kembali kepemilikan dan izin akses file setelah proses restore.
 
-### Technical Summary
+## Technical Summary
 
 Partial backup pada mariadb-backup memungkinkan pengguna memilih database atau tabel tertentu untuk dicadangkan. Opsi seperti --databases, --tables, dan --tables-exclude membantu mengatur data yang disertakan.
 
 Sebelum restore, backup harus diproses menggunakan --prepare --export. Pengembalian data dilakukan dengan mengimpor tablespace secara manual, bukan menggunakan --copy-back atau --move-back.
 
-### Compatibility
+## Compatibility
 
 Partial backup hanya mendukung tabel atau partisi yang menggunakan InnoDB file-per-table tablespace.
 
@@ -1875,7 +1878,7 @@ Dukungan opsi --export bergantung pada versi MariaDB yang digunakan.
 
 Beberapa versi lama mungkin dapat mengimpor tablespace tanpa file .cfg, tetapi hal ini tidak selalu berhasil.
 
-### Reference
+## Reference
 Partial Backup and Restore (mariadb-backup)
 
 MariaDB Backup Options
@@ -1883,7 +1886,7 @@ MariaDB Backup Options
 MariaDB Backup Overview
 
 ### Point-In-Time Recovery (PITR, mariadb-backup)
-### Definisi 
+## General
 Point-In-Time Recovery (PITR) adalah proses mengembalikan database ke kondisi pada waktu tertentu. Metode ini berguna ketika ingin memulihkan data hingga sebelum terjadi kesalahan atau kehilangan data.
 
 Backup biasa dapat mengembalikan data ke kondisi saat backup dibuat, tetapi tidak mengembalikan perubahan yang tersimpan dalam binary log. Oleh karena itu, PITR dilakukan dengan dua tahap:
@@ -1957,24 +1960,24 @@ Contoh:
 mariadb < mariadb-binlog.sql
 
 Perintah tersebut menerapkan kembali perubahan dari binary log hingga waktu yang telah ditentukan.
-### Technical Summary
+## Technical Summary
 
 PITR memungkinkan database dikembalikan ke waktu tertentu dengan menggabungkan full atau incremental backup dan binary log.
 
 Prosesnya dimulai dengan mencari posisi binary log, menyiapkan data directory baru, mengembalikan backup, lalu menggunakan mysqlbinlog untuk menerapkan perubahan sampai waktu yang diinginkan.
-### Compatibility
+## Compatibility
 
 PITR membutuhkan binary log yang sudah diaktifkan pada MariaDB Server.
 
 Nama file informasi binary log dapat berbeda berdasarkan versi MariaDB.
 
 MariaDB 13.0 menyediakan metode PITR alternatif menggunakan InnoDB log archiving.
-### Reference
+## Reference
 
 Point-In-Time Recovery (PITR, mariadb-backup)
 
 ### Restoring Individual Databases From a Full Backup (mariadb-backup)
-### Definisi
+## General
 mariadb-backup sebelumnya dikenal dengan nama mariabackup.
 
 Pemulihan satu database dari full backup tidak dapat dilakukan secara langsung dengan mudah menggunakan mariadb-backup. Memindahkan file data saja ke datadir juga tidak cukup karena tabel belum terdaftar di InnoDB, sehingga dapat menyebabkan error.
@@ -2241,7 +2244,7 @@ REFERENCES `foreign_table` (`column_name`)
 ON UPDATE NO ACTION
 ON DELETE NO ACTION;
 
-### Technical Summary
+## Technical Summary
 Pemulihan satu database dari full backup dilakukan dengan menyiapkan struktur tabel, menyiapkan backup menggunakan --prepare --export, menghapus foreign key dan tablespace, lalu menyalin file .cfg dan .ibd ke datadir.
 
 Setelah file disalin dan kepemilikannya diatur, tablespace diimpor kembali dan foreign key dibuat ulang.
@@ -2254,7 +2257,7 @@ Replica Nodes: Data pada replica perlu dipulihkan dan informasi replikasi diperb
 
 Galera Cluster: Perintah tertentu harus dijalankan pada semua node karena tidak direplikasi secara otomatis.
 
-### Compatibility
+## Compatibility
 Metode ini telah diuji menggunakan InnoDB.
 
 Proses impor menggunakan file .cfg dan .ibd dari backup.
@@ -2263,7 +2266,7 @@ Stored procedure dan trigger perlu dihapus dan dibuat ulang jika terdapat pada d
 
 Pada Galera Cluster, DISCARD TABLESPACE dan IMPORT TABLESPACE harus dijalankan pada setiap node.
 
-### Reference
+## Reference
 Restoring Individual Databases From a Full Backup (mariadb-backup)
 
 Setting up a Replica with mariadb-backup
@@ -2332,7 +2335,7 @@ Untuk memulihkan tabel yang menggunakan partisi atau hanya partisi tertentu:
 1. Cari file `.ibd` dan `.cfg` milik partisi yang ingin dipulihkan di dalam folder backup.
 2. Impor file tersebut menggunakan prosedur [Importing Transportable Tablespaces for Partitioned Tables](https://mariadb.com/docs/server/server-usage/storage-engines/innodb/innodb-tablespaces/innodb-file-per-table-tablespaces#importing-transportable-tablespaces-for-partitioned-tables).
 
-### Technical Summary
+## Technical Summary
 Pemulihan tabel dan partisi tertentu menggunakan fitur *transportable tablespaces* dari InnoDB.
 
 Prosesnya meliputi:
@@ -2342,18 +2345,18 @@ Prosesnya meliputi:
 - Mencari file `.ibd` dan `.cfg` dari tabel atau partisi yang ingin dipulihkan.
 - Mengimpor tablespace secara manual ke server tujuan.
 
-### Compatibility
+## Compatibility
 - Metode ini berlaku untuk tabel atau partisi yang menggunakan InnoDB file-per-table tablespace.
 - File `.cfg` diperlukan dalam proses impor tablespace, tetapi pada banyak kasus impor masih dapat dilakukan tanpa file tersebut.
 - Versi MariaDB yang lebih lama belum mendukung opsi `--export` saat proses `--prepare`.
 
-### Reference
+## Reference
 - [Restoring Individual Tables and Partitions (mariadb-backup)](https://mariadb.com/docs/server/server-usage/backup-and-restore/mariadb-backup/restoring-individual-tables-and-partitions)
 - [InnoDB File-Per-Table Tablespaces](https://mariadb.com/docs/server/server-usage/storage-engines/innodb/innodb-tablespaces/innodb-file-per-table-tablespaces)
 - [MDEV-13466](https://jira.mariadb.org/browse/MDEV-13466)
 
 ### Setting up a Replica (mariadb-backup)
-### Definisi
+## General
 menjelaskan cara menyiapkan server replica menggunakan backup dari server primary dengan bantuan mariadb-backup.
 
 Istilah master dan slave sebelumnya digunakan dalam sistem replikasi. MariaDB mulai memperkenalkan istilah pengganti, yaitu primary dan replica. Namun, istilah lama masih digunakan untuk menjaga kompatibilitas dengan versi sebelumnya.
@@ -2544,7 +2547,7 @@ SHOW SLAVE STATUS\G
 
 Perintah tersebut menampilkan informasi mengenai koneksi replica dengan primary dan status proses replikasi.
 
-### Technical Summary
+## Technical Summary
 Menyiapkan replica menggunakan mariadb-backup dilakukan melalui beberapa tahap:
 
 Membuat dan menyiapkan full backup dari primary atau replica.
@@ -2561,7 +2564,7 @@ Mengatur posisi replikasi menggunakan GTID atau binary log.
 
 Memulai dan memeriksa status replikasi.
 
-### Compatibility
+## Compatibility
 Backup dapat berasal dari server primary maupun replica.
 
 Jika backup berasal dari replica, gunakan --slave-info agar informasi posisi replikasi ikut disimpan.
@@ -2570,7 +2573,7 @@ Penggunaan GTID bergantung pada konfigurasi replikasi yang diterapkan.
 
 Istilah MASTER dan SLAVE masih digunakan dalam perintah SQL MariaDB untuk menjaga kompatibilitas.
 
-### Reference
+## Reference
 Setting up a Replica (mariadb-backup)
 
 MariaDB Backup Options
@@ -2578,7 +2581,7 @@ MariaDB Backup Options
 MariaDB Backup Overview
 
 ### Mengelola Tabel di MariaDB Server
-### Definisi
+## General
 membahas cara mengelola tabel di MariaDB Server, mulai dari membuat, mengubah, sampai menghapus tabel. Selain itu, materi ini juga membahas jenis-jenis data dan storage engine yang bisa digunakan agar database tersusun dengan baik.
 
 Copying Tables Between Databases and Servers
@@ -3357,4 +3360,3 @@ String data types digunakan untuk menyimpan teks maupun data berbentuk biner. Be
 - **BINARY:** menyimpan data biner dengan panjang tetap.
 - **BLOB:** menyimpan data biner berukuran besar, seperti file atau gambar.
 
-### 
