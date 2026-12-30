@@ -3,7 +3,7 @@ date: 2026-12-29T09:00:00+07:00
 title: "MariaDB Replication"
 group: "MariaDB"
 sorts: 9
-terms: "programming"
+terms: "database"
 owner: Naura Tsabita
 description: "menjelaskan Replikasi pada MariaDB yang tersedia di dalam HA dan Performance"
 ---
@@ -19,7 +19,7 @@ Replikasi di MariaDB berfungsi memindahkan salinan data dari sebuah server menuj
 5. **Prallel Replication** digunakan agar replica dapat menjalankan beberapa transaksi pada waktu yang sama untuk membantu mempercepat proses replikasi.
 6. **Semisynchronous Replication** untuk membuat server primary menunggu konfirmasi penerimaan transaksi dari setidaknya satu replica sebelum transaksi diselesaikan.
 
-## Contoh
+## Example
 
 ### code snipet 1
 ```
@@ -77,7 +77,10 @@ MariaDB Replication memiliki beberapa pilihan pengaturan, seperti format binary 
 
 ## Compability
 
-Untuk menghubungkan server primary dan replica, versi MariaDB serta format binary log yang digunakan harus saling mendukung. Server replica juga perlu menggunakan versi yang sesuai agar perubahan data bisa diterima dengan benar.
+| Teknologi | Compatibility |
+|---|---|
+| MariaDB Primary | Versi dan format binary log harus sesuai dengan replica. |
+| MariaDB Replica | Harus menggunakan versi yang kompatibel dengan primary. |
 
 ## Reference
 
