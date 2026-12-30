@@ -2,8 +2,8 @@
 date: 2026-12-28T19:00:00+07:00
 title: "DROP TABLE & TRUNCATE TABLE"
 group: "Mariadb"
-sorts: 30, 40
-terms: "programing"
+sorts: 30
+terms: "database"
 owner: puja rahma andini
 description: "Dokumentasi pernyataan DROP TABLE dan TRUNCATE TABLE di MariaDB, mencakup opsi TEMPORARY, IF EXISTS, WAIT/NOWAIT, metadata lock, perilaku replikasi, reset AUTO_INCREMENT, dan 5 contoh kode."
 ---
@@ -38,15 +38,17 @@ FROM information\_schema.TABLES
 WHERE TABLE\_SCHEMA = 'mydb'; 
 ```
 ### Contoh 3: Sintaks TRUNCATE TABLE
+```
 TRUNCATE \[TABLE] tbl\_name \[WAIT n | NOWAIT];
-
+```
 ### Contoh 4: TRUNCATE TABLE gagal karena kendala FOREIGN KEY.
 ```ERROR 1701 (42000): Cannot truncate a table referenced in a foreign key constraint
 (`test`.`child`, CONSTRAINT `1` FOREIGN KEY (`id`) REFERENCES `test`.`parent` (`id`))
 ```
 ### Contoh 5: TRUNCATE TABLE dijalankan pada tabel berversi sistem.
+```
 ERROR 4137 (HY000): Tabel versi sistem tidak mendukung TRUNCATE TABLE
-
+```
 ## Security and Privacy
 Penghapusan tabel atau pengosongan data secara permanen berdampak langsung pada ketersediaan dan integritas data, sehingga hak akses DROP harus dibatasi ketat sesuai prinsip least privilege. Pada lingkungan produksi dan replikasi, kesalahan penulisan nama tabel atau query massal berpotensi menghilangkan catatan audit maupun memicu denial of service akibat antrean metadata lock.
 
