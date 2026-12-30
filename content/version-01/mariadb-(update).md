@@ -243,7 +243,7 @@ Hal yang perlu diperhatikan:
 - CTE dapat digunakan bersama `UPDATE` untuk menyediakan hasil sementara dari `SELECT`.
 - `RETURNING` dapat menampilkan hasil pembaruan; `OLD_VALUE()` dapat digunakan untuk melihat nilai sebelum perubahan pada versi yang mendukungnya.
 
-## Specification
+## Spesifications
 
 | Aspek | Keterangan |
 | --- | --- |
@@ -272,7 +272,6 @@ Perintah `UPDATE` digunakan pada tabel database MariaDB. Dalam penerapannya, per
 
 ## Reference
 
-list of reference for documentation compilation, Use APA Style of citation
-- MariaDB. (2026, August 6). *UPDATE | Server | MariaDB Documentation*. https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/changing-deleting-data/update
+MariaDB. (n.d.). UPDATE. MariaDB Documentation. https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/changing-deleting-data/update
 
 
