@@ -1,9 +1,9 @@
 ---
-date: 2026-12-28 T09:00:00+07:00
+date: 2026-12-28T09:00:00+07:00
 title: "Optimasi Performa Tabel (OPTIMIZE TABLE)"
 group: "mariaDB"
 sorts: 1
-terms: "programming"
+terms: "query language"
 owner: Mutiara Firsty Medinna
 description: "Penjelasan dan contoh OPTIMIZE TABLE pada mariaDB"
 ---
