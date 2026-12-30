@@ -2,7 +2,7 @@
 date: 2026-12-24T09:00:00+07:00.
 title: "MariaDB Server Reference"
 group: "MariaDB"
-sorts: 9
+sorts: 1
 terms: "Database"
 owner: Mutia Irzaini Rahma
 description: "Gambaran bagian Reference pada dokumentasi MariaDB Server"
