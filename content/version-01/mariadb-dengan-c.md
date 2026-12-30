@@ -2,8 +2,8 @@
 date: 2026-12-28T23:51:00+07:00
 title: "Koneksi MariaDB dengan C# dan .NET"
 group: "MariaDB"
-sorts: ""
-terms: "programming"
+sorts: "5"
+terms: "database"
 owner: Muhamad Rayhan Athallah
 description: "Panduan dan dokumentasi teknis mengenai cara menghubungkan aplikasi C# dan .NET ke basis data MariaDB menggunakan MySqlConnector, lengkap dengan contoh operasi CRUD dasar, keamanan, spesifikasi, kompatibilitas, dan referensi."
 ---
