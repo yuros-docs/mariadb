@@ -3,7 +3,7 @@ date: 2026-12-24T09:00:00+07:00
 title: "Maria.DB Sequences"
 group: "Maria.DB"
 sorts: 9
-terms: "programing"
+terms: "database"
 owner: Muhamad Zulfi Alfa Rhizzi
 description: "Penjelasan umum, contoh penerapan, keamanan, dan kompatibilitas Maria.DB Sequences"
 ---
