@@ -326,7 +326,7 @@ PRIMARY KEY: Menentukan kolom yang menjadi identitas unik setiap baris.
 
 \c: Membatalkan perintah yang sedang diketik di MariaDB Client.
 
-## 5 Example Basic Queries pada MariaDB
+## Example
 ### Code Snippet 1 - Membuat Database
 Perintah CREATE DATABASE digunakan untuk membuat database baru.
 
@@ -410,17 +410,14 @@ Primary key digunakan untuk memberikan identitas unik pada setiap baris.
 AUTO_INCREMENT dapat digunakan untuk menghasilkan nomor ID secara otomatis.
 
 WHERE digunakan untuk menentukan kondisi pada proses pencarian, perubahan, dan penghapusan data.
-## Compatibility
+## ## Compatibility
+|---|---|
+| MariaDB Client | Digunakan untuk terhubung ke MariaDB Server dan menjalankan perintah SQL melalui command line atau monitor mode. |
+| PHP | Dapat digunakan untuk mengakses MariaDB Server melalui API atau driver yang sesuai. |
+| Sistem database relasional lainnya | Perintah SQL dasar seperti CREATE, INSERT, SELECT, UPDATE, dan DELETE juga digunakan pada sistem database relasional lain, meskipun beberapa sintaks dan fitur dapat berbeda. |
 
-MariaDB Client dapat digunakan untuk terhubung dan menjalankan perintah SQL pada MariaDB Server.
-
-Selain melalui MariaDB Client, MariaDB Server juga dapat diakses menggunakan program atau script dari bahasa pemrograman seperti PHP dengan bantuan API atau driver yang sesuai.
-
-Perintah SQL dasar seperti CREATE, INSERT, SELECT, UPDATE, dan DELETE juga dikenal dalam sistem database relasional lainnya, meskipun beberapa sintaks dan fitur tertentu dapat berbeda.
 ## Reference
-MariaDB Documentation – Basic Queries
-
-MariaDB Documentation
+MariaDB. (n.d.). *Basics*. MariaDB Documentation. https://mariadb.com/docs/server/server-usage/basics
 
 # Backup & Restore (Pencadangan dan Pemulihan)
 ### Definisi
