@@ -1,9 +1,9 @@
 ---
-date: 2026-12-28 00:02:00 +0700
+date: 2026-12-24T09:00:00+07:00
 title: mariadb-logical-operators
 group: mariadb
 sorts: 11
-terms: programming
+terms: database
 owner: Anggita Nur Azzahra
 description: Dokumentasi operator logika di MariaDB
 ---
