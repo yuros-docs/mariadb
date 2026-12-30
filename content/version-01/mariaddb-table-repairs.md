@@ -47,8 +47,9 @@ berikut beberapa contoh
 ```
 
 ###  code snipet 4 -- menggunakan EXTENDED 
-
+```
     REPAIR TABLE nama_tabel EXTENDED
+```
 
 ###  code snipet 5 -- menggunakan USE_FRM 
 ```
