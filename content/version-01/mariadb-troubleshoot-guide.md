@@ -3,7 +3,7 @@ date: 2026-12-29T06:25:00+07:00
 title: MariaDB Troubleshooting Guide
 group: MariaDB
 sorts: 6
-terms: "programing"
+terms: "database"
 owner: Raihan Ahmad Priyono
 description: Panduan singkat dan sederhana untuk mengatasi masalah koneksi pada MariaDB Server
 ---
@@ -39,29 +39,29 @@ Tabel Hak Akses: mysql.global_priv (menggantikan mysql.user pada versi modern un
  
 ###  code snipet 1
 Memeriksa apakah server MariaDB sedang berjalan
-
+```
 mariadb-admin status
-
+```
 ###  code snipet 2
 Menghubungkan ke MariaDB sebagai root di Linux yang menggunakan autentikasi unix_socket
-
+```
 sudo mariadb
-
+```
 ###  code snipet 3
 Menguji koneksi jaringan TCP ke port MariaDB (default 3306)
-
+```
 telnet myhost 3306
-
+```
 ###  code snipet 4
 Menerjemahkan arti kode error sistem operasi (contoh kode 115)
-
+```
 perror 115
-
+```
 ###  code snipet 5
 Membuat akun admin baru agar tidak perlu selalu memakai sudo saat login
-
+```
 GRANT ALL ON *.* TO 'myadmin'@'localhost' IDENTIFIED BY 'password_anda' WITH GRANT OPTION;
-
+```
 ## Security and Privacy
 Hindari Penggunaan --skip-grant-tables Permanen: Opsi ini menonaktifkan sistem hak akses dan membuka penuh server. Gunakan hanya sementara saat lupa password root, lalu segera restart server secara normal
 
@@ -88,7 +88,13 @@ Perintah Diagnostik: mariadb-admin status, netstat -ln | grep mysqld, telnet, da
 Format Kueri Hak Akses: Menggunakan perintah SQL standar MariaDB (CREATE USER, GRANT, DROP USER, dan SET PASSWORD)
 
 ## Compability
-Pernyataan ini memiliki kompabilitas dengan Linux/Unix, WIndows, MariaDB CLI Tools, MySQL Environment Variables,dan Jaringan TCP/IP & Telnet 
+| Teknologi | Status Kompabilitas | Keterangan |
+| --- | --- | --- |
+| Linux / Unix | didukung penuh| Mendukung Unix Socket, plugin unix_socket, dan utilitas netstat/sudo |
+| Windows | didukung | Mendukung file opsi .my.ini dan koneksi TCP/IP atau named pipes |
+| MariaDB CLI Tools | didukung penuh | Berjalan dengan mariadb, mariadb-admin, dan perror |
+| MySQL Environment Variables | didukung | Mendukung variabel lingkungan lama seperti MYSQL_HOST |
+| Jaringan TCP/IP & Telnet |didukung | Digunakan untuk koneksi jarak jauh (remote) dan pengujian port 3306 |
 
 ## Reference
-https://mariadb.com/docs/server/mariadb-quickstart-guides/mariadb-connection-troubleshooting-guide
+MariaDB. (n.d.). MariaDB connection troubleshooting guide. Diakses pada 29 Desember 2026, dari https://mariadb.com/docs/server/mariadb-quickstart-guides/mariadb-connection-troubleshooting-guide
