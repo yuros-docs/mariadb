@@ -1,9 +1,9 @@
 ---
-date: 2026-12-26
+date: 2026-12-24T09:00:00+07:00
 title: "MariaDB CHECK VIEW"
 group: "MariaDB"
 sorts: 1
-terms: "programming"
+terms: "database"
 owner: Salsabila Lutfiyah Azizah (1251170094-3C)
 description: "Transliterasi dan 5 contoh pernyataan CHECK VIEW pada MariaDB"
 ---
