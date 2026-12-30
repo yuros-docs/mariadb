@@ -243,7 +243,7 @@ Hal yang perlu diperhatikan:
 - CTE dapat digunakan bersama `UPDATE` untuk menyediakan hasil sementara dari `SELECT`.
 - `RETURNING` dapat menampilkan hasil pembaruan; `OLD_VALUE()` dapat digunakan untuk melihat nilai sebelum perubahan pada versi yang mendukungnya.
 
-## Specification
+## Spesifications
 
 | Aspek | Keterangan |
 | --- | --- |
