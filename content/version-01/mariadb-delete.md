@@ -1,11 +1,11 @@
 ---
-date: 2026-12-27
-title: MariaDB DELETE
-Group: MariaDB
-sorts: 6
-terms: Programming
+date: 2026-12-27T14:00:00+07:00
+title: "Mariadb Delete"
+group: "Mariadb"
+sorts: 8 (Table Statements)
+terms: "programing"
 owner: Refa Medina
-description: Dokumentasi 5 contoh dari MariaDB DELETE
+description: "Dokumentasi 5 contoh Mariadb Delete"
 ---
 
 ## General
@@ -27,45 +27,68 @@ LOW_PRIORITY: Menunda proses penghapusan sampai tidak ada proses pembacaan tabel
 QUICK: Mengoptimalkan operasi penghapusan pada kondisi tertentu.
 
 ## Example
-###  Contoh 1
-DELETE FROM mahasiswa
 
+
+
+###  contoh 1:
+
+```
+DELETE FROM mahasiswa
 WHERE id = 5;
+```
 
-###  Contoh 2
+###  contoh 2:
+
+```
 DELETE FROM mahasiswa
-
 WHERE jurusan = 'Informatika';
+```
 
-###  Contoh 3
+###  contoh 3:
+
+```
 DELETE FROM mahasiswa
 LIMIT 2;
+```
 
-###  Contoh 4
+###  contoh 4:
+
+```
 DELETE FROM mahasiswa
-
 ORDER BY id DESC
-
 LIMIT 1;
+```
 
-###  Contoh 5
+###  contoh 5:
+
+```
 DELETE FROM mahasiswa
-
 WHERE id = 5
-
 RETURNING *;
+```
 
 ## Security and Privacy
 Perintah DELETE dapat menghapus data secara permanen dari tabel.
 
+
 ## Technical Summary
 MariaDB DELETE menggunakan sintaks SQL dengan beberapa klausa tambahan, yaitu LOW_PRIORITY, QUICK, IGNORE, WHERE, ORDER BY, LIMIT, dan RETURNING.
 
+
 ## Spesifications
+
 MariaDB DELETE merupakan perintah SQL yang termasuk dalam Data Manipulation Language (DML).
 
 ## Compability
-MariaDB Server dan Database Client
+
+| Platform | Keterangan |
+| :--- | :--- |
+| **MariaDB Server** | Mendukung penuh perintah `DELETE` beserta seluruh klausa tambahannya (seperti `RETURNING` mulai versi 10.0.5). |
+| **Database Client** | Dapat dijalankan melalui CLI (MariaDB Client) maupun aplikasi GUI (seperti DBeaver, phpMyAdmin, dan HeidiSQL). |
 
 ## Reference
-MariaDB Foundation. (n.d.). DELETE. MariaDB Documentation. https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/changing-deleting-data/delete
+MariaDB Foundation. (n.d.). *DELETE*. MariaDB Documentation. https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/changing-deleting-data/delete
+
+
+
+
