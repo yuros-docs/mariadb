@@ -3,7 +3,7 @@ date: 2026-12-29T09:00:00+07:00
 title: "High Avability dan perfomance MariaDB"
 group: "MariaDB"
 sorts: 9
-terms: "programming"
+terms: "database"
 owner: Naura Tsabita
 description: " Dokumentasi penjelasan High Avability pada MariaDB"
 ---
@@ -83,7 +83,10 @@ Pada High Avability & Performance tidak memiliki spesifikasi teknis khusus yang 
 
 ## Compability
 
-pada sistem operasi MariaDb dapat dijalankan di linux dan windows.
+| Sistem Operasi | Compatibility |
+|---|---|
+| Linux | Mendukung MariaDB. |
+| Windows | Mendukung MariaDB. |
 
 ## Reference
 
