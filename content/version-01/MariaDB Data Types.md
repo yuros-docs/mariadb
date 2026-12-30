@@ -3,7 +3,7 @@ date: 2026-12-24T09:00:00+07:00
 title: MariaDB Data Types
 group: MariaDB
 sorts: 14 
-terms: programing
+terms: database
 owner: Aliffia Fitri Syaqillah
 description: Mengenal tipe data yang terdapat di MariaDB
 ---
