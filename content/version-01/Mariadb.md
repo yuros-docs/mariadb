@@ -3,7 +3,7 @@ date: 2026-12-24T09:00:00+07:00
 title: "MariaDB: Memasukkan Data (INSERT & REPLACE)"
 group: "MariaDB"
 sorts: 10
-terms: "programing"
+terms: "database"
 owner: Alif Aswangga Sasikirana Firas
 description: "Dokumentasi dan 5 contoh penggunaan perintah INSERT dan REPLACE di MariaDB untuk memasukkan serta mengganti data pada tabel berdasarkan dokumentasi resmi MariaDB."
 ---
