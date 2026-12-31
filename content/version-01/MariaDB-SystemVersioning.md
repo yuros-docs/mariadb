@@ -1,9 +1,9 @@
 ---
-date: 27-12-2026T09:00:00+07:00. 
+date: 2026-12-27T09:00:00+07:00 
 title: "MariaDB Temporal Tables: System-Versioning"
 group: "MariaDB"
 sorts: 6
-terms: "programing"
+terms: "database"
 owner: Nabila Zahra
 description: "Dokumentasi mengenai fitur System-Versioning pada Temporal Tables di MariaDB untuk mencatat masa berlaku setiap versi baris secara otomatis."
 ---
