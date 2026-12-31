@@ -1,9 +1,9 @@
 ---
-date: 27-12-2026T09:00:00+07:00.
+date: 2026-12-27T09:00:00+07:00
 title: "MariaDB Temporal Tables: Riwayat Data"
 group: "MariaDB"
 sorts: 6
-terms: "programing"
+terms: "database"
 owner: Nabila Zahra
 description: "Dokumentasi cara membentuk, membaca, dan menghapus riwayat data pada tabel system-versioned di MariaDB."
 ---
