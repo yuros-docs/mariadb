@@ -1,12 +1,12 @@
-| | |
-|---|---|
-| **date** | 2026-12-24T09:00:00+07:00 |
-| **title** | Koneksi MariaDB dengan Java |
-| **group** | MariaDB |
-| **sorts** | 6 |
-| **terms** | programing |
-| **owner** | Selly Chandra Kirana |
-| **description** | Ringkasan koneksi database MariaDB dari aplikasi Java menggunakan MariaDB Connector/J beserta 5 contoh kode. |
+---
+date: 2026-12-24T09:00:00+07:00 
+title: Koneksi MariaDB dengan Java 
+group: MariaDB 
+sorts: 6
+terms: programing 
+owner: Selly Chandra Kirana 
+description: Ringkasan koneksi database MariaDB dari aplikasi Java menggunakan MariaDB Connector/J beserta 5 contoh kode.
+---
 
 ## General
 
